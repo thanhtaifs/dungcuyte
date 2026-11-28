@@ -237,7 +237,7 @@ function view_home_group($data_content, $compare_id, $html_pages = '', $sort = 0
 
                     $price = nv_get_price($data_row_i['id'], $pro_config['money_unit']);
                     if ($pro_config['active_price'] == '1') {
-                        if ($can_show_price) {
+                        if ($can_show_price && isset($price['sale']) && (float)$price['sale'] >= 100) {
                             $xtpl->assign('PRICE', $price);
                             if ($data_row_i['discount_id'] and $price['discount_percent'] > 0) {
                                 $xtpl->parse('main.catalogs.items.price.discounts');
@@ -386,7 +386,7 @@ function view_home_blockcat($data_content, $compare_id, $data_title, $descriptio
 
             $price = nv_get_price($data_row['id'], $pro_config['money_unit']);
             if ($pro_config['active_price'] == '1') {
-                if (nv_shops_can_show_price($data_row)) {
+                if (nv_shops_can_show_price($data_row) && isset($price['sale']) && (float)$price['sale'] >= 100) {
                     $xtpl->assign('PRICE', $price);
                     if ($data_row['discount_id'] and $price['discount_percent'] > 0) {
                         $xtpl->parse('main.loop.price.discounts');
@@ -549,7 +549,7 @@ function view_home_cat($data_content, $compare_id, $html_pages = '', $sort = 0)
                     $price = nv_get_price($data_row_i['id'], $pro_config['money_unit']);
 
                     if ($pro_config['active_price'] == '1') {
-                        if ($can_show_price) {
+                        if ($can_show_price && isset($price['sale']) && (float)$price['sale'] >= 100) {
                             $xtpl->assign('PRICE', $price);
                             if ($data_row_i['discount_id'] and $price['discount_percent'] > 0) {
                                 $xtpl->parse('main.catalogs.items.price.discounts');
@@ -827,7 +827,7 @@ function display_product_item(&$xtpl, $data_row, $num_row, $pro_config, $global_
     $price = nv_get_price($data_row['id'], $pro_config['money_unit']);
     //error_log("price = " . print_r($price, true));
     if ($pro_config['active_price'] == '1') {
-        if ($can_show_price) {
+        if ($can_show_price && isset($price['sale']) && (float)$price['sale'] >= 100) {
             //error_log("nv_shops_can_show_price");
             $xtpl->assign('PRICE', $price);
             if ($data_row['discount_id'] and $price['discount_percent'] > 0) {
@@ -1135,7 +1135,7 @@ function view_search_all($data_content, $compare_id, $html_pages = '')
             $price = nv_get_price($data_row['id'], $pro_config['money_unit']);
 
             if ($pro_config['active_price'] == '1') {
-                if (nv_shops_can_show_price($data_row)) {
+                if (nv_shops_can_show_price($data_row) && isset($price['sale']) && (float)$price['sale'] >= 100) {
                     $xtpl->assign('PRICE', $price);
                     if ($data_row['discount_id'] and $price['discount_percent'] > 0) {
                         $xtpl->parse('main.items.price.discounts');
@@ -1306,7 +1306,7 @@ function viewcat_page_gird($data_content, $compare_id, $pages, $sort = 0, $viewt
             $price = nv_get_price($data_row['id'], $pro_config['money_unit']);
 
             if ($pro_config['active_price'] == '1') {
-                if (nv_shops_can_show_price($data_row)) {
+                if (nv_shops_can_show_price($data_row) && isset($price['sale']) && (float)$price['sale'] >= 100) {
                     $xtpl->assign('PRICE', $price);
                     if ($data_row['discount_id'] and $price['discount_percent'] > 0) {
                         $xtpl->parse('main.grid_rows.price.discounts');
@@ -1505,7 +1505,7 @@ function viewcat_page_list($data_content, $compare_id, $pages, $sort = 0, $viewt
             $price = nv_get_price($data_row['id'], $pro_config['money_unit']);
 
             if ($pro_config['active_price'] == '1') {
-                if (nv_shops_can_show_price($data_row)) {
+                if (nv_shops_can_show_price($data_row) && isset($price['sale']) && (float)$price['sale'] >= 100) {
                     $xtpl->assign('PRICE', $price);
                     if ($data_row['discount_id'] and $price['discount_percent'] > 0) {
                         $xtpl->parse('main.row.price.discounts');
@@ -1774,8 +1774,6 @@ function detail_product($data_content, $data_unit, $data_others, $array_other_vi
         {
             foreach( $variants as $variant )
             {
-                $variant['disabled'] = $variant['sale_price_raw'] < 100 ? 'disabled="disabled"' : '';
-                $variant['stock_label'] = $variant['sale_price_raw'] < 100 ? ' - Hết hàng' : '';
                 //error_log( 'DEBUG: Assigning variant - ID: ' . $variant['id'] . ', Option1: ' . $variant['option_1'] . ', Option2: ' . $variant['option_2'] . ', Price: ' . $variant['price_format'] );
                 $xtpl->assign( 'VARIANT', $variant );
                 $xtpl->parse( 'main.variants.variant' );
@@ -1783,12 +1781,6 @@ function detail_product($data_content, $data_unit, $data_others, $array_other_vi
             $xtpl->parse( 'main.variants' );
             // Set default price to first variant
             $first_variant = $variants[0];
-            foreach ($variants as $variant) {
-                if ($variant['sale_price_raw'] >= 100) {
-                    $first_variant = $variant;
-                    break;
-                }
-            }
             $stock_status_price = $first_variant['sale_price_raw'];
             $price['sale_format'] = $first_variant['sale_price_format'];
             $price['price_format'] = $first_variant['price_format'];

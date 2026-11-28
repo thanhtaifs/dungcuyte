@@ -94,7 +94,7 @@
 									<!-- BEGIN: variant -->
 									<button type="button" 
 										class="btn btn-outline-home variant-btn" 
-										data-id="{VARIANT.id}" {VARIANT.disabled}
+										data-id="{VARIANT.id}"
 										data-original-price-format="{VARIANT.price_format}" 
 										data-price-format="{VARIANT.sale_price_format}" 
 										data-stock="{VARIANT.stock}"
@@ -102,7 +102,7 @@
 										data-price-raw="{VARIANT.sale_price_raw}"
 										data-image="{VARIANT.image_url}"
 										data-alt="{VARIANT.alt}">
-										{VARIANT.option_1} {VARIANT.option_2}{VARIANT.stock_label}
+										{VARIANT.option_1} {VARIANT.option_2}
 									</button>
 									<!-- END: variant -->
 								</div>
@@ -382,9 +382,6 @@
 <script type="text/javascript">
 $(document).ready(function() {
     $('.variant-btn').click(function() {
-        if (this.disabled || parseFloat($(this).data('price-raw')) < 100) {
-            return;
-        }
         // Keep theme tone; avoid Bootstrap primary classes
         $('.variant-btn').removeClass('btn-home').addClass('btn-outline-home');
         $(this).removeClass('btn-outline-home').addClass('btn-home');
@@ -426,9 +423,9 @@ $(document).ready(function() {
         }
         $('#product_original_price').parent().toggle(inStock);
     });
-    // Select the first available variant; unavailable codes remain disabled.
-    if ($('.variant-btn:not(:disabled)').length > 0) {
-        $('.variant-btn:not(:disabled)').first().click();
+    // Select the first variant.
+    if ($('.variant-btn').length > 0) {
+        $('.variant-btn').first().click();
     }
 });
 </script>

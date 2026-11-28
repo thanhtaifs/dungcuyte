@@ -154,10 +154,10 @@ function nv_get_price( $pro_id, $currency_convert, $number = 1, $per_pro = false
 	
 	$price = $product['product_price'];
 
-	// Check for product variants and use the minimum price if available
+	// Prefer the lowest available variant price; retain unavailable prices when all variants are below 100.
 	try {
-		$variant_price = $db->query( 'SELECT MIN(price) as min_price FROM ' . $db_config['prefix'] . '_' . $module_data . '_product_variants WHERE product_id = ' . $pro_id . ' AND status = 1' )->fetchColumn();
-		if( $variant_price !== false && $variant_price > 0 )
+		$variant_price = $db->query( 'SELECT COALESCE(MIN(CASE WHEN price >= 100 THEN price END), MIN(price)) as min_price FROM ' . $db_config['prefix'] . '_' . $module_data . '_product_variants WHERE product_id = ' . $pro_id . ' AND status = 1' )->fetchColumn();
+		if( $variant_price !== false && $variant_price !== null )
 		{
 			$price = $variant_price;
 		}
