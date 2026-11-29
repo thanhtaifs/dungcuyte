@@ -31,6 +31,36 @@
 //@include base64_decode('YXNzZXRzL2hlYWRlci5qcGc=');
 
 
+// Some hosts send every friendly URL to index.php before custom rewrite rules.
+// Resolve GEO pages before the CMS treats their first segment as a module.
+if (!defined('DUNGCUYTE_GEO_PAGE')) {
+    $geo_request_path = parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH);
+    $geo_script_base = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/index.php')), '/.');
+    $geo_route_pattern = '#^' . preg_quote($geo_script_base, '#') . '/(?:khu-vuc/(can-tho|vinh-long)|(hoi-dap))/?$#D';
+    // Temporary, read-only routing check; exposes URL paths only, no CMS config.
+    if (isset($_GET['geo_route_check']) && $_GET['geo_route_check'] === '1') {
+        header('Content-Type: application/json; charset=utf-8');
+        header('Cache-Control: no-store');
+        header('X-Robots-Tag: noindex');
+        echo json_encode(array(
+            'routing_version' => 'geo-front-controller-check-1',
+            'request_path' => $geo_request_path,
+            'script_name' => $_SERVER['SCRIPT_NAME'] ?? '',
+            'computed_base' => $geo_script_base,
+            'matches_geo_route' => is_string($geo_request_path) && preg_match($geo_route_pattern, $geo_request_path) === 1
+        ), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+        exit;
+    }
+    if (is_string($geo_request_path) && preg_match($geo_route_pattern, $geo_request_path, $geo_route_match)) {
+        define('DUNGCUYTE_GEO_PAGE', !empty($geo_route_match[1]) ? $geo_route_match[1] : 'hoi-dap');
+        $_SERVER['REQUEST_URI'] = $geo_script_base . '/index.php?language=vi&nv=news&op=main';
+        $_GET['language'] = 'vi';
+        $_GET['nv'] = 'news';
+        $_GET['op'] = 'main';
+        unset($_POST['nv'], $_POST['op']);
+    }
+}
+
 define( 'NV_SYSTEM', true );
 
 $mainfile = init_system();
