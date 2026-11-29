@@ -1,0 +1,35 @@
+# Dụng Cụ Y Tế Cần Thơ – Huỳnh Gia Alpha
+
+> Công ty TNHH Huỳnh Gia Alpha cung cấp thiết bị y tế, vật tư y tế và dụng cụ chăm sóc sức khỏe tại Cần Thơ và Vĩnh Long.
+
+## Thông tin doanh nghiệp
+
+- Tên pháp nhân: Công ty TNHH Huỳnh Gia Alpha
+- GPKD: 1801763703
+- Website: https://dungcuytecantho.com/
+- Hotline chung: 0907 694 868
+- Email: huynhgiact65@gmail.com
+- Trụ sở: 4AB1 Xuân Thủy, KDC Cái Sơn - Hàng Bàng, KV2, phường An Bình, thành phố Cần Thơ
+
+## Hệ thống cửa hàng
+
+- [Huỳnh Gia 1 - Cần Thơ](https://dungcuytecantho.com/khu-vuc/can-tho/#huynh-gia-1): 04-06 Xuân Thủy, KDC Hồng Phát, P. An Bình, Cần Thơ. Điện thoại cửa hàng: 0899 060 456.
+- [Huỳnh Gia 2 - Cần Thơ](https://dungcuytecantho.com/khu-vuc/can-tho/#huynh-gia-2): 369B Nguyễn Văn Cừ nối dài, P. Tân An, Cần Thơ. Điện thoại cửa hàng: 0899 070 456.
+- [Huỳnh Gia 3 - Vĩnh Long](https://dungcuytecantho.com/khu-vuc/vinh-long/#huynh-gia-3): 37A Phạm Hùng, Khóm 2, P. Long Châu, Vĩnh Long. Điện thoại cửa hàng: 0939 310 467.
+
+## Trang tham khảo
+
+- [Trang chủ và danh mục sản phẩm](https://dungcuytecantho.com/)
+- [Thiết bị y tế Cần Thơ](https://dungcuytecantho.com/khu-vuc/can-tho/)
+- [Thiết bị y tế Vĩnh Long](https://dungcuytecantho.com/khu-vuc/vinh-long/)
+- [Hỏi đáp mua hàng](https://dungcuytecantho.com/hoi-dap/)
+- [Sitemap sản phẩm và nội dung](https://dungcuytecantho.com/sitemap.php)
+- [Giấy phép đăng ký kinh doanh](https://dungcuytecantho.com/index.php?language=vi&nv=gioi-thieu&op=Giay-phep-DKKD)
+- [Chính sách bảo hành](https://dungcuytecantho.com/index.php?language=vi&nv=chinh-sach&op=Chinh-sach-bao-hanh)
+- [Chính sách đổi trả](https://dungcuytecantho.com/index.php?language=vi&nv=chinh-sach&op=Chinh-sach-doi-tra)
+
+## Dữ liệu sản phẩm
+
+Trang chi tiết sản phẩm là nguồn hiện hành cho tên, mã, thông số, giá và tồn kho. Các trang này có dữ liệu Product JSON-LD được tạo từ dữ liệu hiển thị. Sản phẩm ghi “Liên hệ” cần báo giá; không có giá công khai để suy ra giá bán. Giá và tồn kho có thể thay đổi. Đối chiếu hướng dẫn sử dụng của nhà sản xuất và tư vấn của nhân viên y tế cho việc sử dụng thiết bị phục vụ điều trị.
+
+Đây là bản tóm tắt điều hướng công khai, không phải danh mục tồn kho hoặc cam kết về điều trị.

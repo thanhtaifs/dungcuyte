@@ -19,6 +19,12 @@ Options -Indexes
 #nukeviet_rewrite_start
 <IfModule mod_rewrite.c>
     RewriteEngine On
+    # Public GEO pages and live XML must precede the existing-file checks.
+    RewriteRule ^khu-vuc/(can-tho|vinh-long)/?$ geo.php?page=$1 [L]
+    RewriteRule ^hoi-dap/?$ geo.php?page=hoi-dap [L]
+    RewriteRule ^sitemap(?:_index)?\.xml$ sitemap.php [L]
+    RewriteRule ^sitemap_home\.xml$ sitemap.php?part=home [L]
+    RewriteRule ^sitemap_(shops|news|pages)\.xml$ sitemap.php [L]
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteRule ^(.*)$ index.php [L,QSA]

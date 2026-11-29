@@ -14,7 +14,6 @@
 		<meta name="apple-mobile-web-app-capable" content="yes" />
 		<meta name="apple-mobile-web-app-status-bar-style" content="default" />
 		<meta name="apple-mobile-web-app-title" content="{SITE_NAME}" />
-		<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1" />
 		{THEME_PAGE_TITLE} {THEME_META_TAGS}
         <!-- BEGIN: viewport -->
         <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -59,6 +58,7 @@
 		<noscript><link href="{NV_BASE_SITEURL}themes/dungcuytecantho/css/font-awesome.min.css" rel="stylesheet" /></noscript>
 
 		{THEME_CSS}
+        <link rel="stylesheet" href="{NV_BASE_SITEURL}themes/dungcuytecantho/css/geo.css?v=20261128-sections6" />
 		{THEME_SITE_JS}
 		<script>
 			window.addEventListener('pageshow', function() {
@@ -82,7 +82,8 @@
 		gtag('js', new Date());
 
 		gtag('config', 'G-CJJEY5LPVG');
-		</script>
+        </script>
+        <script src="{NV_BASE_SITEURL}themes/dungcuytecantho/js/ai-referrals.js?v=20261128" defer></script>
 	</head>
 	<body>
 		<!-- Google Tag Manager (noscript) -->

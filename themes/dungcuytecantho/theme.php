@@ -11,6 +11,7 @@
  if( ! defined( 'NV_SYSTEM' ) or ! defined( 'NV_MAINFILE' ) ) die( 'Stop!!!' );
 
 require_once __DIR__ . '/assets.php';
+require_once dirname(__DIR__, 2) . '/includes/seo/geo.php';
 
 function dungcuyte_add_schema( $schema )
 {
@@ -55,7 +56,7 @@ function dungcuyte_render_schema()
 		'@graph' => array_values( $dungcuyte_schema_nodes )
 	);
 
-	return '<script type="application/ld+json">' . json_encode( $schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) . "</script>\n";
+	return '<script type="application/ld+json">' . dungcuyte_schema_json( $schema ) . "</script>\n";
 }
 
 function dungcuyte_absolute_url( $url )
@@ -92,7 +93,7 @@ function dungcuyte_build_website_schema()
 				'name' => $global_config['site_name'],
 				'description' => $global_config['site_description'],
 				'publisher' => array(
-					'@id' => $site_url . '/#localbusiness'
+					'@id' => $site_url . '/#organization'
 				),
 				'potentialAction' => array(
 					'@type' => 'SearchAction',
@@ -106,108 +107,10 @@ function dungcuyte_build_website_schema()
 
 function dungcuyte_build_localbusiness_schema()
 {
-	global $global_config;
-
-	$site_url = ! empty( $global_config['site_url'] ) ? rtrim( $global_config['site_url'], '/' ) : '';
-	$logo_url = '';
-
-	if( ! empty( $global_config['site_logo'] ) )
-	{
-		$logo_url = $site_url . '/' . ltrim( $global_config['site_logo'], '/' );
-	}
-
-	$schema = array(
-		'@context' => 'https://schema.org',
-		'@graph' => array(
-			array(
-				'@type' => 'LocalBusiness',
-				'@id' => $site_url . '/#localbusiness',
-				'name' => 'CÔNG TY TNHH HUỲNH GIA ALPHA',
-				'url' => $site_url,
-				'image' => $logo_url,
-				'logo' => $logo_url,
-				'description' => ! empty( $global_config['site_description'] ) ? $global_config['site_description'] : 'Thiết bị y tế Huỳnh Gia Alpha tại Cần Thơ và Vĩnh Long',
-				'email' => 'huynhgiact65@gmail.com',
-				'telephone' => '+84937037770',
-				'priceRange' => '$$',
-				'address' => array(
-					'@type' => 'PostalAddress',
-					'streetAddress' => '4AB1 Xuân Thủy, KDC Cái Sơn - Hàng Bàng, KV2, P. An Bình',
-					'addressLocality' => 'Cần Thơ',
-					'addressRegion' => 'Cần Thơ',
-					'addressCountry' => 'VN'
-				),
-				'areaServed' => array(
-					array(
-						'@type' => 'City',
-						'name' => 'Cần Thơ'
-					),
-					array(
-						'@type' => 'State',
-						'name' => 'Vĩnh Long'
-					)
-				),
-				'branchOf' => array(
-					'@type' => 'Organization',
-					'name' => 'CÔNG TY TNHH HUỲNH GIA ALPHA'
-				),
-				'hasMap' => 'https://www.google.com/maps/place/D%E1%BB%A5ng+c%E1%BB%A5+y+khoa+C%E1%BA%A7n+Th%C6%A1+-+Hu%E1%BB%B3nh+Gia+1/@10.0265453,105.7493923,17z'
-			),
-			array(
-				'@type' => 'LocalBusiness',
-				'@id' => $site_url . '/#huynh-gia-1',
-				'name' => 'Dụng cụ y khoa Cần Thơ - Huỳnh Gia 1',
-				'parentOrganization' => array(
-					'@id' => $site_url . '/#localbusiness'
-				),
-				'telephone' => '+84906377086',
-				'address' => array(
-					'@type' => 'PostalAddress',
-					'streetAddress' => '04-06 Xuân Thủy, KDC Hồng Phát, P. An Bình',
-					'addressLocality' => 'Cần Thơ',
-					'addressRegion' => 'Cần Thơ',
-					'addressCountry' => 'VN'
-				),
-				'hasMap' => 'https://www.google.com/maps/place/D%E1%BB%A5ng+c%E1%BB%A5+y+khoa+C%E1%BA%A7n+Th%C6%A1+-+Hu%E1%BB%B3nh+Gia+1/@10.0265453,105.7493923,17z'
-			),
-			array(
-				'@type' => 'LocalBusiness',
-				'@id' => $site_url . '/#huynh-gia-2',
-				'name' => 'Cửa hàng thiết bị y tế Cần Thơ - Huỳnh Gia 2',
-				'parentOrganization' => array(
-					'@id' => $site_url . '/#localbusiness'
-				),
-				'telephone' => '+84907694868',
-				'address' => array(
-					'@type' => 'PostalAddress',
-					'streetAddress' => '369B Nguyễn Văn Cừ nối dài, KV4, P. Tân An',
-					'addressLocality' => 'Cần Thơ',
-					'addressRegion' => 'Cần Thơ',
-					'addressCountry' => 'VN'
-				),
-				'hasMap' => 'https://www.google.com/maps/place/C%E1%BB%ACA+H%C3%80NG+THI%E1%BA%BET+B%E1%BB%8A+Y+T%E1%BA%BE+C%E1%BA%A6N+TH%C6%A0+(HU%E1%BB%B2NH+GIA+1%262)/@10.0316776,105.7529779,15z'
-			),
-			array(
-				'@type' => 'LocalBusiness',
-				'@id' => $site_url . '/#huynh-gia-3',
-				'name' => 'Cửa hàng thiết bị y tế Vĩnh Long - Huỳnh Gia 3',
-				'parentOrganization' => array(
-					'@id' => $site_url . '/#localbusiness'
-				),
-				'telephone' => '+84907694868',
-				'address' => array(
-					'@type' => 'PostalAddress',
-					'streetAddress' => '37A Phạm Hùng, Khóm 2, P. Long Châu',
-					'addressLocality' => 'Vĩnh Long',
-					'addressRegion' => 'Vĩnh Long',
-					'addressCountry' => 'VN'
-				),
-				'hasMap' => 'https://www.google.com/maps/place/C%E1%BB%ACA+H%C3%80NG+THI%E1%BA%BET+B%E1%BB%8A+Y+T%E1%BA%BE+V%C4%A8NH+LONG+(HU%E1%BB%B2NH+GIA+4)/@10.2599847,105.9427509,15z'
-			)
-		)
-	);
-
-	return $schema;
+    global $global_config;
+    $base = rtrim($global_config['site_url'], '/');
+    $logo = !empty($global_config['site_logo']) ? dungcuyte_absolute_url($global_config['site_logo']) : '';
+    return dungcuyte_business_schema($base, $logo);
 }
 
 function dungcuyte_build_breadcrumb_schema( $breadcrumbs )
@@ -285,15 +188,13 @@ function dungcuyte_get_home_stats()
 
 	return array(
 		'products' => $products_count > 0 ? $products_count : 0,
-		'facilities' => 500,
-		'experience_years' => (int) date( 'Y' ) - 2010,
-		'branches' => 3
+		'branches' => count(dungcuyte_business()['branches'])
 	);
 }
 
 function nv_site_theme( $contents, $full = true )
 {
-	global $home, $array_mod_title, $lang_global, $language_array, $global_config, $site_mods, $module_name, $module_file, $module_info, $op_file, $mod_title, $my_head, $my_footer, $client_info, $module_config, $op;
+	global $home, $array_mod_title, $lang_global, $language_array, $global_config, $site_mods, $module_name, $module_file, $module_info, $op_file, $mod_title, $my_head, $my_footer, $client_info, $module_config, $op, $meta_property;
 
 	//error_log('===== DEBUG nv_site_theme =====');
 	//error_log('Layout funcs: ' . print_r($module_info['layout_funcs'], true));
@@ -354,6 +255,18 @@ function nv_site_theme( $contents, $full = true )
 	$xtpl = new XTemplate( $layout_file, NV_ROOTDIR . '/themes/' . $global_config['module_theme'] . '/layout' );
 	$xtpl->assign( 'LANG', $lang_global );
 	$xtpl->assign( 'TEMPLATE', $global_config['module_theme'] );
+    $business = dungcuyte_business();
+    $xtpl->assign('BUSINESS_NAME', dungcuyte_seo_escape($business['name']));
+    $xtpl->assign('BUSINESS_PHONE', $business['phone']);
+    $xtpl->assign('BUSINESS_PHONE_DISPLAY', $business['phone_display']);
+    $xtpl->assign('BUSINESS_EMAIL', dungcuyte_seo_escape($business['email']));
+    $xtpl->assign('BUSINESS_ADDRESS', dungcuyte_seo_escape($business['address']));
+    $xtpl->assign('BUSINESS_REGISTRATION', $business['registration']);
+    $xtpl->assign('BUSINESS_OFFICE_PHONE', $business['office_phone']);
+    $xtpl->assign('BUSINESS_OFFICE_PHONE_DISPLAY', $business['office_phone_display']);
+    $xtpl->assign('BUSINESS_BRANCHES', dungcuyte_branch_html($global_config['site_url']));
+    $xtpl->assign('HOME_FAQ', dungcuyte_faq_html(3));
+    $xtpl->assign('GEO_LINKS', '<nav class="geo-nav" aria-label="Thông tin khu vực"><a href="' . NV_BASE_SITEURL . 'khu-vuc/can-tho/">Thiết bị y tế Cần Thơ</a><a href="' . NV_BASE_SITEURL . 'khu-vuc/vinh-long/">Thiết bị y tế Vĩnh Long</a><a href="' . NV_BASE_SITEURL . 'hoi-dap/">Hỏi đáp mua hàng</a></nav>');
 	$xtpl->assign( 'NV_BASE_SITEURL', NV_BASE_SITEURL );
 
 	$xtpl->assign( 'NV_SITE_COPYRIGHT', $global_config['site_name'] . ' [' . $global_config['site_email'] . '] ' );
@@ -378,11 +291,8 @@ function nv_site_theme( $contents, $full = true )
 
 	$home_stats = dungcuyte_get_home_stats();
 	$xtpl->assign( 'HOME_STATS_PRODUCTS', number_format( $home_stats['products'], 0, ',', '.' ) . '+' );
-	$xtpl->assign( 'HOME_STATS_FACILITIES', number_format( $home_stats['facilities'], 0, ',', '.' ) . '+' );
-	$xtpl->assign( 'HOME_STATS_EXPERIENCE', $home_stats['experience_years'] . '+' );
 	$xtpl->assign( 'HOME_STATS_BRANCHES', $home_stats['branches'] );
-	$xtpl->assign( 'HOME_STATS_EXPERIENCE_TEXT', 'Hơn ' . $home_stats['experience_years'] . ' năm kinh nghiệm' );
-	$xtpl->assign( 'HOME_STATS_PRODUCTS_TEXT', number_format( $home_stats['products'], 0, ',', '.' ) . '+ sản phẩm chính hãng' );
+	$xtpl->assign( 'HOME_STATS_PRODUCTS_TEXT', number_format( $home_stats['products'], 0, ',', '.' ) . '+ sản phẩm' );
 
 	// System variables
 	$theme_page_title = nv_html_page_title();
@@ -600,8 +510,9 @@ function nv_site_theme( $contents, $full = true )
 		$my_head .= $schema_head;
 	}
 
-	if( ! empty( $my_head ) ) $sitecontent = preg_replace( '/(<\/head>)/i', $my_head . '\\1', $sitecontent, 1 );
-	if( ! empty( $my_footer ) ) $sitecontent = preg_replace( '/(<\/body>)/i', $my_footer . '\\1', $sitecontent, 1 );
+	// Insert JSON-LD literally, including product names containing $ or backslashes.
+	if( ! empty( $my_head ) ) $sitecontent = preg_replace_callback( '/(<\/head>)/i', function ($match) use ($my_head) { return $my_head . $match[0]; }, $sitecontent, 1 );
+	if( ! empty( $my_footer ) ) $sitecontent = preg_replace_callback( '/(<\/body>)/i', function ($match) use ($my_footer) { return $my_footer . $match[0]; }, $sitecontent, 1 );
 
 	// ── Inject user state element cho JavaScript header user button ──
 	$_base = NV_BASE_SITEURL . 'index.php?' . NV_LANG_VARIABLE . '=' . NV_LANG_DATA . '&' . NV_NAME_VARIABLE . '=users&' . NV_OP_VARIABLE . '=';

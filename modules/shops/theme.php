@@ -16,127 +16,7 @@ global $db, $db_config, $module_data;
 
 require_once __DIR__ . '/responsive_images.php';
 
-function nv_shops_can_show_price($data_row)
-{
-    return !empty($data_row['showprice']) && empty($data_row['contact_price']);
-}
-
-function nv_shops_schema_text($value)
-{
-    if (is_array($value)) {
-        $value = implode(', ', array_filter(array_map('nv_shops_schema_text', $value)));
-    }
-
-    $value = html_entity_decode(strip_tags((string)$value), ENT_QUOTES, 'UTF-8');
-    $value = preg_replace('/\s+/u', ' ', $value);
-
-    return trim($value);
-}
-
-function nv_shops_schema_currency($currency)
-{
-    $currency = strtoupper(trim((string)$currency));
-    $map = array(
-        'VND' => 'VND',
-        'VNĐ' => 'VND',
-        'USD' => 'USD',
-        'EUR' => 'EUR'
-    );
-
-    return isset($map[$currency]) ? $map[$currency] : $currency;
-}
-
-function nv_shops_schema_availability($quantity)
-{
-    return intval($quantity) > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock';
-}
-
-function nv_shops_build_product_schema($data_content, $price, $variants, $data_unit, $custom_properties, $image_url, $category_title, $product_url)
-{
-    global $global_config;
-
-    $product_name = nv_shops_schema_text($data_content[NV_LANG_DATA . '_title']);
-    $description = nv_shops_schema_text(!empty($data_content[NV_LANG_DATA . '_hometext']) ? $data_content[NV_LANG_DATA . '_hometext'] : $data_content[NV_LANG_DATA . '_bodytext']);
-    $currency = nv_shops_schema_currency(isset($price['unit']) ? $price['unit'] : '');
-    $brand_name = 'CÔNG TY TNHH HUỲNH GIA ALPHA';
-
-    $schema = array(
-        '@context' => 'https://schema.org',
-        '@type' => 'Product',
-        '@id' => $product_url . '#product',
-        'name' => $product_name,
-        'url' => $product_url,
-        'description' => $description,
-        'category' => nv_shops_schema_text($category_title),
-        'sku' => nv_shops_schema_text($data_content['product_code']),
-        'mpn' => nv_shops_schema_text($data_content['product_code']),
-        'image' => array($image_url),
-        'brand' => array(
-            '@type' => 'Brand',
-            'name' => $brand_name
-        ),
-        'seller' => array(
-            '@id' => rtrim($global_config['site_url'], '/') . '/#localbusiness'
-        )
-    );
-
-    if (!empty($custom_properties)) {
-        $schema['additionalProperty'] = $custom_properties;
-    }
-
-    if (!empty($data_content['rating_total']) && !empty($data_content['rating_value'])) {
-        $schema['aggregateRating'] = array(
-            '@type' => 'AggregateRating',
-            'ratingValue' => (float)$data_content['rating_value'],
-            'reviewCount' => (int)$data_content['rating_total']
-        );
-    }
-
-    if (nv_shops_can_show_price($data_content) && isset($price['sale']) && floatval($price['sale']) > 0) {
-        if (!empty($variants)) {
-            $offer_count = 0;
-            $low_price = null;
-            $high_price = null;
-
-            foreach ($variants as $variant) {
-                $variant_price = isset($variant['sale_price_raw']) ? floatval($variant['sale_price_raw']) : 0;
-
-                if ($variant_price > 0) {
-                    if ($low_price === null || $variant_price < $low_price) {
-                        $low_price = $variant_price;
-                    }
-                    if ($high_price === null || $variant_price > $high_price) {
-                        $high_price = $variant_price;
-                    }
-                    ++$offer_count;
-                }
-            }
-
-            if ($offer_count > 0) {
-                $schema['offers'] = array(
-                    '@type' => 'AggregateOffer',
-                    'url' => $product_url,
-                    'priceCurrency' => $currency,
-                    'lowPrice' => $low_price,
-                    'highPrice' => $high_price !== null ? $high_price : $low_price,
-                    'offerCount' => $offer_count,
-                    'availability' => nv_shops_schema_availability($data_content['product_number'])
-                );
-            }
-        } else {
-            $schema['offers'] = array(
-                '@type' => 'Offer',
-                'url' => $product_url,
-                'priceCurrency' => $currency,
-                'price' => floatval($price['sale']),
-                'availability' => nv_shops_schema_availability($data_content['product_number']),
-                'itemCondition' => 'https://schema.org/NewCondition'
-            );
-        }
-    }
-
-    return $schema;
-}
+require_once __DIR__ . '/seo.php';
 
 //error_log("=== theme.php loaded OK ===");
 /**
@@ -2008,7 +1888,7 @@ function detail_product($data_content, $data_unit, $data_others, $array_other_vi
         }
 
         if (!$popup) {
-            $product_url = $client_info['selfurl'];
+            $product_url = dungcuyte_catalog_url($module_name, $global_array_shops_cat[$data_content['listcatid']]['alias'], $data_content[NV_LANG_DATA . '_alias']);
             if (strpos($product_url, '://') === false) {
                 $product_url = rtrim($global_config['site_url'], '/') . '/' . ltrim($product_url, '/');
             }
@@ -2027,7 +1907,7 @@ function detail_product($data_content, $data_unit, $data_others, $array_other_vi
             if (function_exists('dungcuyte_add_schema')) {
                 dungcuyte_add_schema($product_schema);
             } else {
-                $my_head .= '<script type="application/ld+json">' . json_encode($product_schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . "</script>\n";
+                $my_head .= '<script type="application/ld+json">' . dungcuyte_schema_json($product_schema) . "</script>\n";
             }
         }
     }

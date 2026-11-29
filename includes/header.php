@@ -49,10 +49,6 @@ else
 
 @Header( 'Pragma: no-cache' );
 
-if( preg_match( '/(Googlebot)/i', NV_USER_AGENT ) )
-{
-	@Header( 'X-Robots-Tag: index,archive,follow,noodp', true );
-}
 
 if( strpos( NV_USER_AGENT, 'MSIE' ) !== false )
 {

@@ -1,3 +1,4 @@
+# Public search and AI crawlers use the same access rules.
 User-agent: *
 Disallow: /admin/
 Disallow: /cache/
@@ -8,9 +9,17 @@ Disallow: /language/
 Disallow: /logs/
 Disallow: /mainfile.php
 Disallow: /modules/
-Disallow: /robots.php
 Disallow: /sess/
 Disallow: /tmp/
+Disallow: /tools/
+Disallow: /tests/
+Disallow: /.git/
+Disallow: /.codex/
+Disallow: /.agents/
+Disallow: /.aws/
+Disallow: /config.php
 Disallow: /web.config
 
-Sitemap: https://dungcutheduccantho.com/sitemap_index.xml
+# OAI-SearchBot, ChatGPT-User, Bingbot and other compliant crawlers
+# can fetch public product pages, images, CSS, JS and llms.txt.
+Sitemap: https://dungcuytecantho.com/sitemap.php

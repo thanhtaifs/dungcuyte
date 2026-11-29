@@ -266,8 +266,10 @@ function nv_blocks_content( $sitecontent )
  */
 function nv_html_meta_tags()
 {
-	global $global_config, $db_config, $lang_global, $key_words, $description, $module_info, $home, $client_info, $op, $page_title, $canonicalUrl, $meta_property, $id_profile_googleplus;
+	global $global_config, $db_config, $lang_global, $key_words, $description, $module_info, $home, $client_info, $op, $page_title, $canonicalUrl, $meta_property, $id_profile_googleplus, $module_name;
 
+    require_once dirname(__DIR__) . '/seo/geo.php';
+	$seo_robots_policy = dungcuyte_robots_policy($module_name, $op);
 	$return = '';
 	$site_description = $home ? $global_config['site_description'] : ( ! empty( $description ) ? $description : ( empty( $module_info['description'] ) ? '' : $module_info['description'] ) );
 
@@ -355,6 +357,12 @@ function nv_html_meta_tags()
 				$metatags[] = $mt['meta_item'];
 			foreach( $metatags as $meta )
 			{
+				// Consolidate obsolete crawler directives from metatags.xml.
+				if ($meta['group'] === 'name' && in_array(strtolower($meta['value']), array('robots', 'googlebot', 'bingbot', 'msnbot'), true)) {
+					if (preg_match('/\bnoindex\b/i', $meta['content'])) { $seo_robots_policy = preg_replace('/^index,/', 'noindex,', $seo_robots_policy); }
+					if (preg_match('/\bnofollow\b/i', $meta['content'])) { $seo_robots_policy = str_replace(',follow', ',nofollow', $seo_robots_policy); }
+					continue;
+				}
 				if( ( $meta['group'] == 'http-equiv' or $meta['group'] == 'name' or $meta['group'] == 'property') and preg_match( '/^[a-zA-Z0-9\-\_\.\:]+$/', $meta['value'] ) and preg_match( "/^([^\'\"]+)$/", ( string )$meta['content'] ) )
 				{
 					$return .= "<meta " . $meta['group'] . "=\"" . $meta['value'] . "\" content=\"" . $meta['content'] . "\" />" . PHP_EOL;
@@ -364,7 +372,7 @@ function nv_html_meta_tags()
 	}
 
 	$return .= "<meta name=\"generator\" content=\"NukeViet v4.0\" />" . PHP_EOL;
-	$return .= "<meta name=\"robots\" content=\"index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1\" />" . PHP_EOL;
+	$return .= "<meta name=\"robots\" content=\"" . $seo_robots_policy . "\" />" . PHP_EOL;
 
 	if( ! empty( $meta_property['twitter:card'] ) )
 	{
@@ -396,7 +404,7 @@ function nv_html_meta_tags()
 		if( substr( $canonicalUrl, 0, 1 ) != '/' ) $canonicalUrl = NV_BASE_SITEURL . $canonicalUrl;
 		$canonicalUrl = NV_MAIN_DOMAIN . $canonicalUrl;
 	}
-	$canonicalUrl = preg_replace( '#^http://#i', 'https://', $canonicalUrl );
+	$canonicalUrl = dungcuyte_clean_canonical($canonicalUrl);
 
 	//Open Graph protocol http://ogp.me
 	if( $global_config['metaTagsOgp'] )
@@ -445,7 +453,7 @@ function nv_html_meta_tags()
 		}
 	}
 
-	$return .= "<link rel=\"canonical\" href=\"" . $canonicalUrl . "\" />" . PHP_EOL;
+	$return .= "<link rel=\"canonical\" href=\"" . dungcuyte_seo_escape($canonicalUrl) . "\" />" . PHP_EOL;
 	return $return;
 }
 

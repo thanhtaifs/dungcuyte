@@ -436,6 +436,12 @@ if( preg_match( $global_config['check_module'], $module_name ) )
 				}
 			}
 			//error_log("Xac dinh template module pass");
+			// GEO content uses the same initialized theme, navigation blocks and session.
+			if (defined('DUNGCUYTE_GEO_PAGE')) {
+				require NV_ROOTDIR . '/includes/seo/page.php';
+				exit;
+			}
+
 			// Ket noi voi file functions.php, file chua cac function dung chung
 			// cho ca module
 			if( file_exists( NV_ROOTDIR . '/modules/' . $module_file . '/functions.php' ) )

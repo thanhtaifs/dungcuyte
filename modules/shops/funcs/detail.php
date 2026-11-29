@@ -88,6 +88,8 @@ if( empty( $data_content ))
 }
 
 $id = $data_content['id'];
+require_once NV_ROOTDIR . '/includes/seo/catalog.php';
+$canonicalUrl = dungcuyte_catalog_url($module_name, $global_array_shops_cat[$data_content['listcatid']]['alias'], $data_content[NV_LANG_DATA . '_alias']);
 
 $data_content['array_custom'] = array();
 $data_content['array_custom_lang'] = array();

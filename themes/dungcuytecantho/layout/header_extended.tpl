@@ -7,7 +7,7 @@
 	<div class="humberger__menu__overlay"></div>
 	<div class="humberger__menu__wrapper" id="mobileMenuDrawer" aria-hidden="true">
 		<div class="mobile-drawer__header">
-			<div class="mobile-drawer__title">Công ty TNHH Huỳnh Gia Alpha</div>
+			<div class="mobile-drawer__title">{BUSINESS_NAME}</div>
 			<button class="mobile-drawer__close" type="button" aria-label="Đóng menu">
 				<i class="fa fa-times"></i>
 			</button>
@@ -48,22 +48,22 @@
 						</div>
 					</div>
 					<div class="site-brand__aside">
-						<a class="header-hotline" href="tel:0907694868" aria-label="Gọi hotline 0907 694 868">
+						<a class="header-hotline" href="tel:{BUSINESS_PHONE}" aria-label="Gọi hotline {BUSINESS_PHONE_DISPLAY}">
 							<div class="header-hotline__icon">
 								<i class="fa fa-phone"></i>
 							</div>
 							<div class="header-hotline__content">
 								<span class="header-hotline__label">Hotline</span>
-								<span class="header-hotline__number">0907 694 868</span>
+								<span class="header-hotline__number">{BUSINESS_PHONE_DISPLAY}</span>
 							</div>
 						</a>
-						<a class="header-hotline" href="mailto:huynhgiact65@gmail.com" aria-label="Gửi thư điện tử cho huynhgiact65@gmail.com">
+						<a class="header-hotline" href="mailto:{BUSINESS_EMAIL}" aria-label="Gửi thư điện tử cho {BUSINESS_EMAIL}">
 							<div class="header-hotline__icon">
 								<i class="fa fa-envelope"></i>
 							</div>
 							<div class="header-hotline__content">
 								<span class="header-hotline__label">Email</span>
-								<span class="header-hotline__number">huynhgiact65@gmail.com</span>
+								<span class="header-hotline__number">{BUSINESS_EMAIL}</span>
 							</div>
 						</a>
 

@@ -12754,13 +12754,19 @@ body {
   text-align: center;
 }
 .testimonials__eyebrow {
-  display: inline-block;
-  margin-bottom: 10px;
-  color: #2c9b28;
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+ display: inline-block;
+    align-self: flex-start;
+    margin: 0 0 12px;
+    padding: 5px 12px;
+    border: 1px solid #dcebd6;
+    border-radius: 6px;
+    background: #edf7e8;
+    color: #246d23;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: 0;
+    text-transform: none;
 }
 .testimonials h2 {
   margin: 0;
