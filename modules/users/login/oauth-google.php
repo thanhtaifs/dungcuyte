@@ -39,10 +39,12 @@ $googleService = $serviceFactory->createService( 'google', $credentials, $storag
 if( !empty( $_GET['code'] ) )
 {
 	nv_auth_oauth_state('google', true);
+	$oauth_stage = 'token_exchange';
 	// This was a callback request from google, get the token
 	$googleService->requestAccessToken( $_GET['code'] );
 
 	// Send a request with it
+	$oauth_stage = 'userinfo';
 	$result = json_decode( $googleService->request( 'https://www.googleapis.com/oauth2/v1/userinfo' ), true );
 	if( !empty($result['id']) && !empty($result['email']) && isset($result['verified_email']) && $result['verified_email'] === true )
 	{
@@ -61,8 +63,10 @@ if( !empty( $_GET['code'] ) )
 	}
 	else
 	{
-		$attribs = array( 'result' => 'notlogin' );
+		$reason = !is_array($result) ? 'profile_invalid_json' : (empty($result['id']) ? 'profile_missing_id' : (empty($result['email']) ? 'profile_missing_email' : 'profile_email_unverified'));
+		throw new RuntimeException($reason);
 	}
+	$oauth_stage = 'store_profile';
 	foreach (array('namePerson/first', 'namePerson/last', 'namePerson') as $name_key) {
 		if (isset($attribs[$name_key])) $attribs[$name_key] = nv_htmlspecialchars(strip_tags($attribs[$name_key]));
 	}
@@ -74,6 +78,7 @@ if( !empty( $_GET['code'] ) )
 }
 else
 {
+	$oauth_stage = 'authorization_redirect';
 	$url = $googleService->getAuthorizationUri(array('state' => nv_auth_oauth_state('google')));
 	Header( 'Location: ' . $url );
 	exit();

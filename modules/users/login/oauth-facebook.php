@@ -34,10 +34,12 @@ $facebookService = $serviceFactory->createService( 'facebook', $credentials, $st
 if( !empty( $_GET['code'] ) )
 {
 	nv_auth_oauth_state('facebook', true);
+	$oauth_stage = 'token_exchange';
 	// This was a callback request from facebook, get the token
 	$token = $facebookService->requestAccessToken( $_GET['code'] );
 
 	// Send a request with it
+	$oauth_stage = 'userinfo';
 	$result = json_decode( $facebookService->request( '/me' ), true );
 	if( !empty($result['id']) && !empty($result['email']) )
 	{
@@ -57,8 +59,10 @@ if( !empty( $_GET['code'] ) )
 	else
 	{
 
-		$attribs = array( 'result' => 'notlogin' );
+		$reason = !is_array($result) ? 'profile_invalid_json' : (empty($result['id']) ? 'profile_missing_id' : 'profile_missing_email');
+		throw new RuntimeException($reason);
 	}
+	$oauth_stage = 'store_profile';
 	foreach (array('namePerson/first', 'namePerson/last', 'namePerson') as $name_key) {
 		if (isset($attribs[$name_key])) $attribs[$name_key] = nv_htmlspecialchars(strip_tags($attribs[$name_key]));
 	}
@@ -70,6 +74,7 @@ if( !empty( $_GET['code'] ) )
 }
 else
 {
+	$oauth_stage = 'authorization_redirect';
 	$url = $facebookService->getAuthorizationUri(array('state' => nv_auth_oauth_state('facebook')));
 	Header( 'Location: ' . $url );
 	exit();

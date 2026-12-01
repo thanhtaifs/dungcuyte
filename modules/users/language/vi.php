@@ -108,6 +108,7 @@ $lang_module['register_email_info'] = 'Nhập email để nhận mã OTP. Sau kh
 $lang_module['register_email_send_otp'] = 'Gửi mã OTP';
 $lang_module['register_email_resend_otp'] = 'Gửi lại mã OTP';
 $lang_module['register_email_otp'] = 'Mã OTP';
+$lang_module['register_email_otp_spam_note'] = 'Lưu ý: Email chứa mã xác thực được gửi tự động từ hệ thống nên có thể nằm trong thư mục Spam (Thư rác). Nếu chưa nhận được mã, vui lòng kiểm tra thư mục này.';
 $lang_module['register_email_password'] = 'Tạo mật khẩu';
 $lang_module['register_email_password_confirm'] = 'Nhập lại mật khẩu';
 $lang_module['register_email_otp_sent'] = 'Mã OTP đã được gửi đến email của bạn. Mã có hiệu lực trong 10 phút.';

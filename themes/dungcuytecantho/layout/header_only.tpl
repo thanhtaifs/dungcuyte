@@ -58,7 +58,7 @@
 		<noscript><link href="{NV_BASE_SITEURL}themes/dungcuytecantho/css/font-awesome.min.css" rel="stylesheet" /></noscript>
 
 		{THEME_CSS}
-        <link rel="stylesheet" href="{NV_BASE_SITEURL}themes/dungcuytecantho/css/geo.css?v=20261128-sections6" />
+        <link rel="stylesheet" href="{NV_BASE_SITEURL}themes/dungcuytecantho/css/geo.css?v=20261129-geo-center1" />
 		{THEME_SITE_JS}
 		<script>
 			window.addEventListener('pageshow', function() {

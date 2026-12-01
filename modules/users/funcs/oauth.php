@@ -25,12 +25,19 @@ if( $global_config['allowuserlogin'] and defined( 'NV_OPENID_ALLOWED' ) )
 		}
 		if( file_exists(NV_ROOTDIR . '/modules/users/login/oauth-' . $server . '.php') )
 		{
+			$oauth_stage = 'bootstrap';
 			try {
+				if ($nv_Request->isset_request('error', 'get')) {
+					nv_auth_oauth_state($server, true);
+					$oauth_stage = 'provider_authorization';
+					throw new RuntimeException('Provider denied authorization: ' . $nv_Request->get_string('error', 'get', ''));
+				}
 				include NV_ROOTDIR . '/modules/users/login/oauth-' . $server . '.php';
 			} catch (Throwable $oauth_error) {
 				$nv_Request->unset_request('openid_attribs', 'session');
+				$oauth_id = nv_auth_oauth_log($server, $oauth_stage, 'oauth_exception', $oauth_error);
 				http_response_code(403);
-				exit('Khong the xac thuc dang nhap mang xa hoi. Vui long thu lai.');
+				exit('Khong the xac thuc dang nhap mang xa hoi. Vui long thu lai. Ma loi: ' . $oauth_id);
 			}
 		}
 		elseif( file_exists(NV_ROOTDIR . '/modules/users/login/cas-' . $server . '.php') )

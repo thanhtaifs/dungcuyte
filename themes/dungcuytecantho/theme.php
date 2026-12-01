@@ -340,12 +340,8 @@ function nv_site_theme( $contents, $full = true )
 	// Header variables
 	$xtpl->assign( 'SITE_NAME', $global_config['site_name'] );
 	$xtpl->assign( 'THEME_SITE_HREF', NV_BASE_SITEURL . 'index.php?' . NV_LANG_VARIABLE . '=' . NV_LANG_DATA );
-	// Ưu tiên dùng ảnh og:image nếu module đã thiết lập
+	// Keep the company logo independent of the page's social sharing image.
 	$logo_src = NV_BASE_SITEURL . $global_config['site_logo'];
-
-	if (!empty($meta_property['og:image'])) {
-		$logo_src = $meta_property['og:image'];
-	}
 
 	$xtpl->assign('LOGO_SRC', $logo_src);
 

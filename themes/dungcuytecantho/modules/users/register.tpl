@@ -18,9 +18,10 @@
 			<button type="submit" class="btn user-auth-submit user-auth-submit--secondary cancel" formnovalidate="formnovalidate" name="register_otp_send" value="1"><i class="fa fa-envelope-o"></i> {OTP_BUTTON}</button>
 		</div>
 		<!-- BEGIN: otp_sent -->
+		<div class="alert alert-info" id="register_otp_spam_note" role="note">{LANG.register_email_otp_spam_note}</div>
 		<div class="form-group">
 			<label for="register_otp">{LANG.register_email_otp}<span class="text-danger"> (*)</span></label>
-			<input class="form-control required" name="register_otp" value="" id="register_otp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required="required" />
+			<input class="form-control required" name="register_otp" value="" id="register_otp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required="required" aria-describedby="register_otp_spam_note" />
 		</div>
 		<div class="form-group">
 			<label for="register_password">{LANG.register_email_password}<span class="text-danger"> (*)</span></label>
