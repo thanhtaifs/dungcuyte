@@ -265,7 +265,7 @@ function nv_site_theme( $contents, $full = true )
     $xtpl->assign('BUSINESS_OFFICE_PHONE', $business['office_phone']);
     $xtpl->assign('BUSINESS_OFFICE_PHONE_DISPLAY', $business['office_phone_display']);
     $xtpl->assign('BUSINESS_BRANCHES', dungcuyte_branch_html($global_config['site_url']));
-    $xtpl->assign('HOME_FAQ', dungcuyte_faq_html(3));
+    $xtpl->assign('HOME_FAQ', dungcuyte_faq_html(6));
     $xtpl->assign('GEO_LINKS', '<nav class="geo-nav" aria-label="Thông tin khu vực"><a href="' . NV_BASE_SITEURL . 'khu-vuc/can-tho/">Thiết bị y tế Cần Thơ</a><a href="' . NV_BASE_SITEURL . 'khu-vuc/vinh-long/">Thiết bị y tế Vĩnh Long</a><a href="' . NV_BASE_SITEURL . 'hoi-dap/">Hỏi đáp mua hàng</a></nav>');
 	$xtpl->assign( 'NV_BASE_SITEURL', NV_BASE_SITEURL );
 

@@ -24,12 +24,12 @@
 .home-buying-guide__eyebrow { display: block; margin-bottom: 10px; color: #2c9b28; font-size: 14px; font-weight: 700; }
 .home-buying-guide h2 { margin: 0 0 12px; color: #17301a; font-size: 26px; font-weight: 800; line-height: 1.3; }
 .home-buying-guide__head p { margin: 0; color: #607165; }
-.home-buying-guide__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: stretch; }
+.home-buying-guide__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start; }
 .home-buying-guide__card { display: flex; flex-direction: column; min-width: 0; padding: 24px; background: #fff; border: 1px solid rgba(44,155,40,.14); border-radius: 8px; box-shadow: 0 10px 28px rgba(31,122,37,.06); }
 .home-buying-guide h3 { display: flex; gap: 10px; align-items: center; min-height: 56px; margin: 0 0 16px; padding-bottom: 16px; border-bottom: 1px solid #e8eee7; font-size: 20px; font-weight: 700; line-height: 1.4; color: #17301a; }
 .home-buying-guide h3 i { color: #2c9b28; }
-.home-buying-guide .geo-faq { display: flex; flex: 1; flex-direction: column; }
-.home-buying-guide .geo-faq details { flex: 1; padding: 18px 0; border-bottom: 1px solid #e8eee7; }
+.home-buying-guide .geo-faq { display: flex; flex-direction: column; }
+.home-buying-guide .geo-faq details { flex: initial; padding: 12px 0; border-bottom: 1px solid #e8eee7; }
 .home-buying-guide .geo-faq details:first-child { padding-top: 0; }
 .home-buying-guide .geo-faq summary { color: #17301a; font-size: 16px; line-height: 1.6; }
 .home-buying-guide .geo-faq p { margin: 12px 0 0; color: #607165; font-size: 16px; line-height: 1.75; }
@@ -41,7 +41,7 @@
 .home-buying-guide__company p { margin: 8px 0 0; }
 .home-buying-guide__policies { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: auto 0 0; padding: 16px 0 0; list-style: none; }
 .home-buying-guide__policies a, .home-buying-guide__more { color: #246d23; font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
-.home-buying-guide__more { display: block; align-self: flex-start; margin-top: auto; padding-top: 16px; }
+.home-buying-guide__more { display: block; align-self: flex-start; margin-top: 30px; padding-top: 0; }
 .home-buying-guide a:focus-visible { outline: 2px solid #2c9b28; outline-offset: 4px; }
 /* Shared section framing: catalog, buying guide and service commitments. */
 #maincontent.site-main--home > .home-section {
@@ -49,7 +49,7 @@
   left: auto;
   width: 100%;
   margin: 0;
-  padding: 32px 0;
+  padding: 12px 0;
   border-top: 1px solid #e6eee3;
   background: linear-gradient(180deg, #f7fcf5 0%, #fff 100%);
 }

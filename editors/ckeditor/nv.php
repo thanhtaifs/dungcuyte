@@ -74,5 +74,6 @@ function nv_aleditor( $textareaname, $width = '100%', $height = '450px', $val = 
 function nv_add_editor_js()
 {
 	global $global_config;
-	return '<script type="text/javascript" src="' . NV_BASE_SITEURL . NV_EDITORSDIR . '/ckeditor/ckeditor.js?t=' . $global_config['timestamp'] . '"></script>';
+	return '<script type="text/javascript" src="' . NV_BASE_SITEURL . NV_EDITORSDIR . '/ckeditor/ckeditor.js?t=' . $global_config['timestamp'] . '-image2safeinit-20261129"></script>'
+		. '<script type="text/javascript">CKEDITOR.timestamp += "-image2safeinit-20261129";</script>';
 }

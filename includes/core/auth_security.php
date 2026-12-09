@@ -105,6 +105,37 @@ function nv_auth_is_admin_user($userid)
     return (bool) $db->query('SELECT admin_id FROM ' . NV_AUTHORS_GLOBALTABLE . ' WHERE admin_id=' . (int) $userid)->fetchColumn();
 }
 
+// Keep diagnostics useful without recording callback URLs, credentials, tokens or profiles.
+function nv_auth_oauth_log($server, $stage, $reason, $error = null)
+{
+    $id = substr(hash('sha256', uniqid('', true) . microtime(true)), 0, 16);
+    $entry = array('time' => gmdate('c'), 'id' => $id, 'provider' => $server, 'stage' => $stage, 'reason' => $reason);
+    if ($error instanceof Throwable) {
+        $entry['exception'] = get_class($error);
+        $entry['file'] = str_replace(NV_ROOTDIR, '', $error->getFile());
+        $entry['line'] = $error->getLine();
+        // Extract only known error codes; exception messages can contain access tokens.
+        $message = $error->getMessage();
+        if (in_array($message, array('profile_invalid_json', 'profile_missing_id', 'profile_missing_email', 'profile_email_unverified'), true)) {
+            $entry['reason'] = $message;
+        } elseif (preg_match('/\b(invalid_grant|invalid_client|redirect_uri_mismatch|access_denied|unauthorized_client|invalid_scope)\b/', $message, $match)) {
+            $entry['reason'] = $match[1];
+        } elseif (preg_match('/cURL Error #\s*(\d+)/i', $message, $match)) {
+            $entry['reason'] = 'curl_error_' . $match[1];
+        } elseif (stripos($message, 'certificate') !== false || stripos($message, 'SSL operation failed') !== false) {
+            $entry['reason'] = 'tls_certificate_error';
+        } elseif (preg_match('/HTTP\/\S+\s+(\d{3})/', $message, $match)) {
+            $entry['reason'] = 'http_' . $match[1];
+        } elseif (stripos($message, 'Failed to request resource') !== false || stripos($message, 'failed to open stream') !== false) {
+            $entry['reason'] = 'http_transport_failed';
+        }
+    }
+    $line = '[oauth] ' . json_encode($entry, JSON_UNESCAPED_SLASHES) . PHP_EOL;
+    $path = NV_ROOTDIR . '/logs/error_logs/oauth-' . gmdate('Y-m-d') . '.log';
+    if (@file_put_contents($path, $line, FILE_APPEND | LOCK_EX) === false) error_log(trim($line));
+    return $id;
+}
+
 function nv_auth_oauth_state($server, $callback = false)
 {
     global $nv_Request;
@@ -121,8 +152,11 @@ function nv_auth_oauth_state($server, $callback = false)
     if (!is_array($expected) || empty($expected['state']) || empty($expected['expires']) || time() >= $expected['expires']
         || !is_string($actual) || !hash_equals($expected['state'], $actual)) {
         $nv_Request->unset_request('openid_attribs', 'session');
+        $reason = !is_array($expected) || empty($expected['state']) ? 'state_session_missing'
+            : (empty($expected['expires']) || time() >= $expected['expires'] ? 'state_expired' : 'state_mismatch');
+        $id = nv_auth_oauth_log($server, 'state_validation', $reason);
         http_response_code(403);
-        exit('Phien dang nhap mang xa hoi khong hop le. Vui long thu lai.');
+        exit('Phien dang nhap mang xa hoi khong hop le. Vui long thu lai. Ma loi: ' . $id);
     }
     return $actual;
 }
