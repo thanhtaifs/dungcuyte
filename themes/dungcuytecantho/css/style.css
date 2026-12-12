@@ -12311,7 +12311,7 @@ body {
   }
 } /* Product section tone and title layout */
 #maincontent.site-main--home .home-products {
-  gap: 30px;
+  gap: 10px;
 }
 #maincontent.site-main--home .home-product-section {
   padding: 18px 0 8px;
@@ -12442,7 +12442,6 @@ body {
 #maincontent.site-main--home .home-products-more {
   display: flex;
   justify-content: center;
-  padding: 4px 0 18px;
   text-align: center;
 }
 #maincontent.site-main--home .home-products-more__link {
@@ -12629,7 +12628,7 @@ body {
   grid-template-columns: minmax(240px, 0.78fr) minmax(0, 1.22fr);
   gap: 24px;
   align-items: stretch;
-  padding: 24px;
+  padding: 12px;
   border: 1px solid rgba(44, 155, 40, 0.14);
   border-radius: 8px;
   background: #ffffff;
@@ -12739,7 +12738,6 @@ body {
   left: 50%;
   width: 100vw;
   margin-left: -50vw;
-  padding: 12px 0 40px;
   background: linear-gradient(180deg, #f7fff4 0%, #ffffff 100%);
 }
 .testimonials > .container {
@@ -12791,7 +12789,7 @@ body {
   flex-direction: column;
   height: 100%;
   min-height: 100%;
-  padding: 24px 22px 20px;
+  padding: 12px 11px 10px;
   border: 1px solid rgba(44, 155, 40, 0.12);
   border-radius: 10px;
   background: linear-gradient(180deg, #ffffff 0%, #fbfff8 100%);
@@ -12803,13 +12801,21 @@ body {
   border-color: rgba(44, 155, 40, 0.2);
   box-shadow: 0 16px 34px rgba(31, 122, 37, 0.12);
 }
+.testimonial-card__heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
 .testimonial-card__quote {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 46px;
   height: 46px;
-  margin-bottom: 14px;
+  flex: 0 0 46px;
+  margin-bottom: 0;
   border-radius: 10px;
   background: linear-gradient(135deg, #2c9b28, #63bd10);
   color: #ffffff;
@@ -12818,8 +12824,10 @@ body {
 }
 .testimonial-card__stars {
   display: flex;
+  flex: 0 0 auto;
+  flex-wrap: nowrap;
   gap: 4px;
-  margin-bottom: 14px;
+  margin-bottom: 0;
   color: #f4b63d;
   font-size: 14px;
 }
@@ -12945,7 +12953,7 @@ body {
     margin: 0;
   }
 .testimonials {
-    padding: 8px 0 28px;
+    padding: 8px 0 14px;
   }
 .testimonials .row > [class*="col-"] {
     flex: 0 0 100%;

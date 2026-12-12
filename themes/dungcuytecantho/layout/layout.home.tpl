@@ -174,9 +174,11 @@
                 <div class="row">
                     <div class="col-xs-24 col-sm-8 col-md-8">
                         <div class="testimonial-card">
-                            <div class="testimonial-card__quote"><i class="fa fa-quote-left"></i></div>
-                            <div class="testimonial-card__stars">
+                            <div class="testimonial-card__heading">
+                                <div class="testimonial-card__quote"><i class="fa fa-quote-left"></i></div>
+                                <div class="testimonial-card__stars">
                                 <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i>
+                                </div>
                             </div>
                             <p class="testimonial-card__text">"Chúng tôi đã hợp tác với Huỳnh Gia Alpha trong suốt 5 năm qua để trang bị thiết bị cho khoa Nội. Máy đo huyết áp và máy siêu âm chất lượng rất tốt, độ chính xác cao. Đặc biệt là dịch vụ bảo hành và bảo trì định kỳ rất chuyên nghiệp."</p>
                             <div class="testimonial-card__author">
@@ -190,9 +192,11 @@
                     </div>
                     <div class="col-xs-24 col-sm-8 col-md-8">
                         <div class="testimonial-card">
-                            <div class="testimonial-card__quote"><i class="fa fa-quote-left"></i></div>
-                            <div class="testimonial-card__stars">
+                            <div class="testimonial-card__heading">
+                                <div class="testimonial-card__quote"><i class="fa fa-quote-left"></i></div>
+                                <div class="testimonial-card__stars">
                                 <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i>
+                                </div>
                             </div>
                             <p class="testimonial-card__text">"Khi mở phòng khám, tôi được đội ngũ Huỳnh Gia tư vấn tận tình từ A-Z về thiết bị cần thiết. Họ không chỉ bán hàng mà còn hỗ trợ setup, hướng dẫn sử dụng chi tiết. Giá cả hợp lý, chiết khấu tốt cho phòng khám mới."</p>
                             <div class="testimonial-card__author">
@@ -206,9 +210,11 @@
                     </div>
                     <div class="col-xs-24 col-sm-8 col-md-8">
                         <div class="testimonial-card">
-                            <div class="testimonial-card__quote"><i class="fa fa-quote-left"></i></div>
-                            <div class="testimonial-card__stars">
+                            <div class="testimonial-card__heading">
+                                <div class="testimonial-card__quote"><i class="fa fa-quote-left"></i></div>
+                                <div class="testimonial-card__stars">
                                 <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star-half-o"></i>
+                                </div>
                             </div>
                             <p class="testimonial-card__text">"Mua xe lăn và giường bệnh cho ba tôi, nhân viên giao hàng tận nhà và lắp đặt tận tình. Sản phẩm chính hãng, bảo hành đầy đủ. Khi cần thuê máy tạo oxy, cũng được hỗ trợ nhanh chóng 24/7. Rất tin tưởng!"</p>
                             <div class="testimonial-card__author">
