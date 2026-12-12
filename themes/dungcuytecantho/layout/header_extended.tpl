@@ -5,7 +5,7 @@
 		<div class="alert alert-danger">{LANG.nojs}</div>
 	</noscript>
 	<div class="humberger__menu__overlay"></div>
-	<div class="humberger__menu__wrapper" id="mobileMenuDrawer" aria-hidden="true">
+	<div class="humberger__menu__wrapper" id="mobileMenuDrawer" aria-hidden="true" inert>
 		<div class="mobile-drawer__header">
 			<div class="mobile-drawer__title">{BUSINESS_NAME}</div>
 			<button class="mobile-drawer__close" type="button" aria-label="Đóng menu">

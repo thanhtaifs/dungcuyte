@@ -15,6 +15,7 @@
 		<meta name="apple-mobile-web-app-status-bar-style" content="default" />
 		<meta name="apple-mobile-web-app-title" content="{SITE_NAME}" />
 		{THEME_PAGE_TITLE} {THEME_META_TAGS}
+		<link rel="ard" href="{NV_BASE_SITEURL}.well-known/ard.json" type="application/json" />
         <!-- BEGIN: viewport -->
         <meta name="viewport" content="width=device-width, initial-scale=1">
 		<!-- END: viewport -->

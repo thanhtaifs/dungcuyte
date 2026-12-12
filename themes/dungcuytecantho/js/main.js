@@ -723,6 +723,7 @@ $(function() {
     
     function openMobileDrawer() {
         var $drawerMenu = $(".humberger__menu__nav.mobile-menu");
+        var $drawer = $(".humberger__menu__wrapper");
 
         $drawerMenu
             .removeClass("mobile-menu--in-subpanel mobile-menu--depth-1 mobile-menu--depth-2 mobile-menu--depth-3 mobile-menu--depth-4")
@@ -731,7 +732,8 @@ $(function() {
         $drawerMenu.find(".mobile-menu__stage").empty();
         $drawerMenu.children("ul").first().addClass("is-current-panel");
 
-        $(".humberger__menu__wrapper")
+        $drawer
+            .removeAttr("inert")
             .addClass("show__humberger__menu__wrapper")
             .attr("aria-hidden", "false");
         $(".humberger__menu__overlay").addClass("active");
@@ -740,8 +742,17 @@ $(function() {
     }
 
     function closeMobileDrawer() {
-        $(".humberger__menu__wrapper")
+        var $drawer = $(".humberger__menu__wrapper");
+        var drawer = $drawer[0];
+        var activeElement = document.activeElement;
+
+        if (drawer && activeElement && (drawer === activeElement || $.contains(drawer, activeElement))) {
+            $(".humberger__open").first().trigger("focus");
+        }
+
+        $drawer
             .removeClass("show__humberger__menu__wrapper")
+            .attr("inert", "")
             .attr("aria-hidden", "true");
         $(".humberger__menu__overlay").removeClass("active");
         $(".humberger__open").attr("aria-expanded", "false");
