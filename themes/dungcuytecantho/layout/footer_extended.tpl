@@ -37,18 +37,22 @@
 				<div class="footer-branch-list">
 					<div class="footer-branch-item">
 						<strong>Huỳnh Gia 1 - Cần Thơ</strong>
-						<p><i class="fa fa-map-marker" aria-hidden="true"></i> 04-06 Xuân Thủy, KDC Hồng Phát, P. An Bình - <a href="https://maps.app.goo.gl/uDUfXCfNCLhtHfzd8" target="_blank" rel="noopener noreferrer" style="color: var(--brand-green-strong) !important;">Xem bản đồ <i class="fa fa-external-link" aria-hidden="true" style="color: var(--brand-green-strong) !important;"></i></a></p>
+						<p><i class="fa fa-map-marker" aria-hidden="true"></i> 04-06 Xuân Thủy, KDC Hồng Phát, P. An Bình - <a href="https://maps.app.goo.gl/uDUfXCfNCLhtHfzd8" target="_blank" rel="noopener noreferrer" style="color: var(--brand-green-strong) !important;">Xem map <i class="fa fa-external-link" aria-hidden="true" style="color: var(--brand-green-strong) !important;"></i></a></p>
 						<p><i class="fa fa-phone" aria-hidden="true"></i> Tư vấn bán hàng: <a href="tel:0899060456">0899 060 456</a></p>
 					</div>
 					<div class="footer-branch-item">
 						<strong>Huỳnh Gia 2 - Cần Thơ</strong>
-						<p><i class="fa fa-map-marker" aria-hidden="true"></i> 369B Nguyễn Văn Cừ nối dài, P. Tân An - <a href="https://maps.app.goo.gl/u7kfQd8XQ6CZnLBr9" target="_blank" rel="noopener noreferrer" style="color: var(--brand-green-strong) !important;">Xem bản đồ <i class="fa fa-external-link" aria-hidden="true" style="color: var(--brand-green-strong) !important;"></i></a></p>
+						<p><i class="fa fa-map-marker" aria-hidden="true"></i> 369B Nguyễn Văn Cừ nối dài, P. Tân An - <a href="https://maps.app.goo.gl/u7kfQd8XQ6CZnLBr9" target="_blank" rel="noopener noreferrer" style="color: var(--brand-green-strong) !important;">Xem map <i class="fa fa-external-link" aria-hidden="true" style="color: var(--brand-green-strong) !important;"></i></a></p>
 						<p><i class="fa fa-phone" aria-hidden="true"></i> Tư vấn bán hàng: <a href="tel:0899070456">0899 070 456</a></p>
 					</div>
 					<div class="footer-branch-item">
 						<strong>Huỳnh Gia 3 - Vĩnh Long</strong>
-						<p><i class="fa fa-map-marker" aria-hidden="true"></i> 37A Phạm Hùng, Khóm 2, P. Long Châu - <a href="https://maps.app.goo.gl/9vQHNgan1NUNShSMA" target="_blank" rel="noopener noreferrer" style="color: var(--brand-green-strong) !important;">Xem bản đồ <i class="fa fa-external-link" aria-hidden="true" style="color: var(--brand-green-strong) !important;"></i></a></p>
+						<p><i class="fa fa-map-marker" aria-hidden="true"></i> 37A Phạm Hùng, Khóm 2, P. Long Châu - <a href="https://maps.app.goo.gl/9vQHNgan1NUNShSMA" target="_blank" rel="noopener noreferrer" style="color: var(--brand-green-strong) !important;">Xem map <i class="fa fa-external-link" aria-hidden="true" style="color: var(--brand-green-strong) !important;"></i></a></p>
 						<p><i class="fa fa-phone" aria-hidden="true"></i>Tư vấn bán hàng: <a href="tel:0849080456">0849 080 456</a></p>
+					</div>
+						<div class="footer-branch-item">
+						<strong>Phản ánh dịch vụ: <a href="tel:0907694868">0907 694 868</a>	</strong>
+										
 					</div>
 				</div>
 			</section>
@@ -57,7 +61,7 @@
 				<h3 class="footer-card__title"><i class="fa fa-info-circle"></i> Về chúng tôi</h3>
 				<ul class="footer-links footer-links--single">
 					<li><a href="{NV_BASE_SITEURL}index.php?language=vi&nv=gioi-thieu" aria-label="Giới thiệu công ty" title="Giới thiệu công ty"><i class="fa fa-info-circle" aria-hidden="true"></i>Giới thiệu công ty</a></li>
-					<li><a href="{NV_BASE_SITEURL}index.php?language=vi&nv=gioi-thieu&op=Giay-phep-DKKD" aria-label="Giấy phép đăng ký kinh doanh" title="Giấy phép đăng ký kinh doanh"><i class="fa fa-certificate" aria-hidden="true"></i>Giấy phép đăng ký kinh doanh</a></li>
+					<li><a href="{NV_BASE_SITEURL}index.php?language=vi&nv=gioi-thieu&op=Giay-phep-DKKD" aria-label="Giấy phép đăng ký kinh doanh" title="Giấy phép đăng ký kinh doanh"><i class="fa fa-certificate" aria-hidden="true"></i>Giấy phép kinh doanh</a></li>
 					<li><a href="{NV_BASE_SITEURL}index.php?language=vi&nv=tuyen-dung" aria-label="Tuyển dụng" title="Tuyển dụng"><i class="fa fa-users" aria-hidden="true"></i>Tuyển dụng</a></li>
 				</ul>
 				<div class="footer-social-row social-icons">

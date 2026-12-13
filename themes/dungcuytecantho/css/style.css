@@ -7800,7 +7800,7 @@ select:focus-visible {
 .footer-branch-list {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 2px;
 }
 .footer-branch-item {
   padding-left: 10px;
