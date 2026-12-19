@@ -179,7 +179,7 @@ table.table tr.bg {
 }
 
 .caption h3 a:hover {
-  color: #127d1f;
+  color: #f00;
 }
 
 /* BLOCK OTHER PRODUCT */
@@ -214,7 +214,7 @@ table.table tr.bg {
 
 .page-header h1 {
   font-size: 22px !important;
-  color: #0f172a;
+  color: #6eb433;
   font-weight: bold !important;
 
   text-transform: uppercase;
