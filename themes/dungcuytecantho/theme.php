@@ -436,6 +436,11 @@ function nv_site_theme( $contents, $full = true )
 			if (!empty($array_mod_title)) {
 				foreach ($array_mod_title as $arr_cat_title_i) {
 					$xtpl->assign('BREADCRUMBS', $arr_cat_title_i);
+					if (!empty($arr_cat_title_i['link'])) {
+						$xtpl->parse('main.breadcrumbs.loop.link');
+					} else {
+						$xtpl->parse('main.breadcrumbs.loop.text');
+					}
 					$xtpl->parse('main.breadcrumbs.loop');
 				}
 				dungcuyte_add_schema( dungcuyte_build_breadcrumb_schema( $array_mod_title ) );

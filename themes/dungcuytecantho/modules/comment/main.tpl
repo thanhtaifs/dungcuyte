@@ -16,7 +16,7 @@
 				<option value="{OPTION.key}" {OPTION.selected}>{OPTION.title}</option>
 				<!-- END: sortcomm -->
 			</select>
-			<span class="showhiecom"><em class="fa fa-caret-square-o-down">&nbsp;</em> <a onclick="nv_show_hidden('showcomment',2);" href="javascript:void(0);" id="show-comments">{LANG.comment_hide_show}</a></span>
+			<span class="showhiecom"><em class="fa fa-caret-square-o-down">&nbsp;</em> <button type="button" class="btn-link" onclick="nv_show_hidden('showcomment',2);" id="show-comments">{LANG.comment_hide_show}</button></span>
 		</div>
 	</div>
 	<div id="showcomment">

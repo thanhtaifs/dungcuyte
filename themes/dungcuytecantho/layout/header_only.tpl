@@ -9,7 +9,7 @@
 		})(window,document,'script','dataLayer','GTM-WL67PFLC');</script>
 		<!-- End Google Tag Manager -->
 	    <meta name="google-site-verification" content="jnnyrcztwUgPu4zdrwvnsy51f0OfS0BQneZGMkIYiAM" />
-		<meta name="theme-color" content="#3ca32f" />
+		<meta name="theme-color" content="#17a128" />
 		<meta name="format-detection" content="telephone=yes" />
 		<meta name="apple-mobile-web-app-capable" content="yes" />
 		<meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -25,12 +25,12 @@
 		<!-- Critical above-the-fold CSS -->
 		<style>
 		*,*::before,*::after{box-sizing:border-box}
-		body{margin:0;font-family:Roboto,Arial,sans-serif;background:#fff;color:#333;font-size:15px;line-height:1.6}
+		body{margin:0;font-family:Roboto,Arial,sans-serif;background:#fff;color:#334155;font-size:15px;line-height:1.6}
 		img{max-width:100%;height:auto;}
-		a{text-decoration:none;color:#3ca32f}
-		.site-header{background:#fff;border-bottom:1px solid #e8e8e8;position:sticky;top:0;z-index:999;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+		a{text-decoration:none;color:#127d1f}
+		.site-header{background:#fff;border-bottom:1px solid #e2e8f0;position:sticky;top:0;z-index:999;box-shadow:0 2px 8px rgba(15,23,42,.08)}
 		.header__brand{background:#fff}
-		.header__top_menu{background:#3ca32f}
+		.header__top_menu{background:#138521}
 		.container{width:100%;margin:0 auto;padding:0 15px;max-width:1200px}
 		.site-nav-shell{display:flex;align-items:center;min-height:48px;gap:8px}
 		.humberger__open{background:none;border:none;color:#fff;font-size:20px;cursor:pointer;padding:8px;min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center}
@@ -51,7 +51,7 @@
 
         <!-- BEGIN: non_responsive -->
         <link href="{NV_BASE_SITEURL}themes/{TEMPLATE}/css/bootstrap.non-responsive.css" rel="stylesheet" />
-        <link href="{NV_BASE_SITEURL}themes/{TEMPLATE}/css/style.css?v=20261111-desktop-shipping-note" rel="stylesheet" />
+        <link href="{NV_BASE_SITEURL}themes/{TEMPLATE}/css/style.css?v=20261219-17a128" rel="stylesheet" />
         <!-- END: non_responsive -->
 
 		<!-- Font Awesome: non-blocking load -->
@@ -59,7 +59,7 @@
 		<noscript><link href="{NV_BASE_SITEURL}themes/dungcuytecantho/css/font-awesome.min.css" rel="stylesheet" /></noscript>
 
 		{THEME_CSS}
-        <link rel="stylesheet" href="{NV_BASE_SITEURL}themes/dungcuytecantho/css/geo.css?v=20261129-geo-center1" />
+        <link rel="stylesheet" href="{NV_BASE_SITEURL}themes/dungcuytecantho/css/geo.css?v=20261219-17a128" />
 		{THEME_SITE_JS}
 		<script>
 			window.addEventListener('pageshow', function() {
@@ -70,7 +70,7 @@
             });
 		</script>
 		
-		<script src="{NV_BASE_SITEURL}themes/{TEMPLATE}/js/main.js?v=20261011-checkout-account" defer></script>
+		<script src="{NV_BASE_SITEURL}themes/{TEMPLATE}/js/main.js?v=20261219-lh100" defer></script>
 		<!-- BEGIN: lt_ie9 -->
 		<script src="{NV_BASE_SITEURL}themes/dungcuytecantho/js/html5shiv.js" defer></script>
 		<script src="{NV_BASE_SITEURL}themes/dungcuytecantho/js/respond.min.js" defer></script>

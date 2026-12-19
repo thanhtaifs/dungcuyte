@@ -1147,9 +1147,16 @@ function nv_generate_page( $base_url, $num_items, $per_page, $on_page, $add_prev
 
 		for( $i = 1; $i <= $init_page_max; ++$i )
 		{
-			$href = ( $i > 1 ) ? $base_url . $amp . $i : $base_url;
-			$href = ! $onclick ? "href=\"" . $href . "\"" : "href=\"" . $href . "\" onclick=\"" . $js_func_name . "('" . rawurlencode( nv_unhtmlspecialchars( $href ) ) . "','" . $containerid . "');return false;\"";
-			$page_string .= '<li' . ( $i == $on_page ? ' class="page-item active"' : '' ) . '><a class="page-link"' . ( $i == $on_page ? ' href="#"' : ' ' . $href ) . '>' . $i . '</a></li>';
+			if( $i == $on_page )
+			{
+				$page_string .= '<li class="page-item active"><span class="page-link" aria-current="page">' . $i . '</span></li>';
+			}
+			else
+			{
+				$href = ( $i > 1 ) ? $base_url . $amp . $i : $base_url;
+				$href = ! $onclick ? "href=\"" . $href . "\"" : "href=\"" . $href . "\" onclick=\"" . $js_func_name . "('" . rawurlencode( nv_unhtmlspecialchars( $href ) ) . "','" . $containerid . "');return false;\"";
+				$page_string .= '<li class="page-item"><a class="page-link" ' . $href . '>' . $i . '</a></li>';
+			}
 		}
 
 		if( $total_pages > 3 )
@@ -1166,9 +1173,16 @@ function nv_generate_page( $base_url, $num_items, $per_page, $on_page, $add_prev
 
 				for( $i = $init_page_min - 1; $i < $init_page_max + 2; ++$i )
 				{
-					$href = ( $i > 1 ) ? $base_url . $amp . $i : $base_url;
-					$href = ! $onclick ? "href=\"" . $href . "\"" : "href=\"" . $href . "\" onclick=\"" . $js_func_name . "('" . rawurlencode( nv_unhtmlspecialchars( $href ) ) . "','" . $containerid . "');return false;\"";
-					$page_string .= '<li' . ( $i == $on_page ? ' class="page-item active"' : '' ) . '><a' . ( $i == $on_page ? ' href="#"' : ' ' . $href ) . '>' . $i . '</a></li>';
+					if( $i == $on_page )
+					{
+						$page_string .= '<li class="page-item active"><span class="page-link" aria-current="page">' . $i . '</span></li>';
+					}
+					else
+					{
+						$href = ( $i > 1 ) ? $base_url . $amp . $i : $base_url;
+						$href = ! $onclick ? "href=\"" . $href . "\"" : "href=\"" . $href . "\" onclick=\"" . $js_func_name . "('" . rawurlencode( nv_unhtmlspecialchars( $href ) ) . "','" . $containerid . "');return false;\"";
+						$page_string .= '<li class="page-item"><a class="page-link" ' . $href . '>' . $i . '</a></li>';
+					}
 				}
 
 				if( $on_page < $total_pages - 4 )
@@ -1183,9 +1197,16 @@ function nv_generate_page( $base_url, $num_items, $per_page, $on_page, $add_prev
 
 			for( $i = $total_pages - 2; $i < $total_pages + 1; ++$i )
 			{
-				$href = ( $i > 1 ) ? $base_url . $amp . $i : $base_url;
-				$href = ! $onclick ? "href=\"" . $href . "\"" : "href=\"" . $href . "\" onclick=\"" . $js_func_name . "('" . rawurlencode( nv_unhtmlspecialchars( $href ) ) . "','" . $containerid . "');return false;\"";
-				$page_string .= '<li' . ( $i == $on_page ? ' class="page-item active"' : '' ) . '><a' . ( $i == $on_page ? ' href="#"' : ' ' . $href ) . '>' . $i . '</a></li>';
+				if( $i == $on_page )
+				{
+					$page_string .= '<li class="page-item active"><span class="page-link" aria-current="page">' . $i . '</span></li>';
+				}
+				else
+				{
+					$href = ( $i > 1 ) ? $base_url . $amp . $i : $base_url;
+					$href = ! $onclick ? "href=\"" . $href . "\"" : "href=\"" . $href . "\" onclick=\"" . $js_func_name . "('" . rawurlencode( nv_unhtmlspecialchars( $href ) ) . "','" . $containerid . "');return false;\"";
+					$page_string .= '<li class="page-item"><a class="page-link" ' . $href . '>' . $i . '</a></li>';
+				}
 			}
 		}
 	}
@@ -1193,9 +1214,16 @@ function nv_generate_page( $base_url, $num_items, $per_page, $on_page, $add_prev
 	{
 		for( $i = 1; $i < $total_pages + 1; ++$i )
 		{
-			$href = ( $i > 1 ) ? $base_url . $amp . $i : $base_url;
-			$href = ! $onclick ? "href=\"" . $href . "\"" : "href=\"" . $href . "\" onclick=\"" . $js_func_name . "('" . rawurlencode( nv_unhtmlspecialchars( $href ) ) . "','" . $containerid . "');return false;\"";
-			$page_string .= '<li' . ( $i == $on_page ? ' class="page-item active"' : '' ) . '><a' . ( $i == $on_page ? ' href="#"' : ' ' . $href ) . '>' . $i . '</a></li>';
+			if( $i == $on_page )
+			{
+				$page_string .= '<li class="page-item active"><span class="page-link" aria-current="page">' . $i . '</span></li>';
+			}
+			else
+			{
+				$href = ( $i > 1 ) ? $base_url . $amp . $i : $base_url;
+				$href = ! $onclick ? "href=\"" . $href . "\"" : "href=\"" . $href . "\" onclick=\"" . $js_func_name . "('" . rawurlencode( nv_unhtmlspecialchars( $href ) ) . "','" . $containerid . "');return false;\"";
+				$page_string .= '<li class="page-item"><a class="page-link" ' . $href . '>' . $i . '</a></li>';
+			}
 		}
 	}
 
@@ -1205,22 +1233,22 @@ function nv_generate_page( $base_url, $num_items, $per_page, $on_page, $add_prev
 		{
 			$href = ( $on_page > 2 ) ? $base_url . $amp . ( $on_page - 1 ) : $base_url;
 			$href = ! $onclick ? "href=\"" . $href . "\"" : "href=\"" . $href . "\" onclick=\"" . $js_func_name . "('" . rawurlencode( nv_unhtmlspecialchars( $href ) ) . "','" . $containerid . "');return false;\"";
-			$page_string = '<li class="page-item"><a class="page-link"' . $href . " title=\"" . $lang_global['pageprev'] . "\">&laquo;</a></li>" . $page_string;
+			$page_string = '<li class="page-item"><a class="page-link" ' . $href . " title=\"" . $lang_global['pageprev'] . "\" aria-label=\"" . $lang_global['pageprev'] . "\">&laquo;</a></li>" . $page_string;
 		}
 		else
 		{
-			$page_string = '<li class="page-item disabled"><a class="page-link" href="#">&laquo;</a></li>' . $page_string;
+			$page_string = '<li class="page-item disabled"><span class="page-link" aria-disabled="true">&laquo;</span></li>' . $page_string;
 		}
 
 		if( $on_page < $total_pages )
 		{
 			$href = ( $on_page ) ? $base_url . $amp . ( $on_page + 1 ) : $base_url;
 			$href = ! $onclick ? "href=\"" . $href . "\"" : "href=\"" . $href . "\" onclick=\"" . $js_func_name . "('" . rawurlencode( nv_unhtmlspecialchars( $href ) ) . "','" . $containerid . "');return false;\"";
-			$page_string .= '<li class="page-item"><a class="page-link"' . $href . ' title="' . $lang_global['pagenext'] . '">&raquo;</a></li>';
+			$page_string .= '<li class="page-item"><a class="page-link" ' . $href . ' title="' . $lang_global['pagenext'] . '" aria-label="' . $lang_global['pagenext'] . '">&raquo;</a></li>';
 		}
 		else
 		{
-			$page_string .= '<li class="page-item disabled"><a class="page-link" href="#">&raquo;</a></li>';
+			$page_string .= '<li class="page-item disabled"><span class="page-link" aria-disabled="true">&raquo;</span></li>';
 		}
 	}
 
@@ -1236,7 +1264,7 @@ function nv_alias_page( $title, $base_url, $num_items, $per_page, $on_page, $add
 	if( $total_pages < 2 ) return '';
 
 	$title .= ' ' . NV_TITLEBAR_DEFIS . ' ' . $lang_global['page'];
-	$page_string = ( $on_page == 1 ) ? '<li class="page-item active"><a class="page-link" href="#">1</a></li>' : '<li class="page-item"><a class="page-link" rel="prev" title="' . $title . ' 1" href="' . $base_url . '">1</a></li>';
+	$page_string = ( $on_page == 1 ) ? '<li class="page-item active"><span class="page-link" aria-current="page">1</span></li>' : '<li class="page-item"><a class="page-link" rel="prev" title="' . $title . ' 1" href="' . $base_url . '">1</a></li>';
 
 	if( $total_pages > 10 )
 	{
@@ -1246,7 +1274,7 @@ function nv_alias_page( $title, $base_url, $num_items, $per_page, $on_page, $add
 		{
 			if( $i == $on_page )
 			{
-				$page_string .= '<li class="page-item active"><a class="page-link" href="#">' . $i . '</a></li>';
+				$page_string .= '<li class="page-item active"><span class="page-link" aria-current="page">' . $i . '</span></li>';
 			}
 			else
 			{
@@ -1271,7 +1299,7 @@ function nv_alias_page( $title, $base_url, $num_items, $per_page, $on_page, $add
 				{
 					if( $i == $on_page )
 					{
-						$page_string .= '<li class="page-item active"><a class="page-link" href="#">' . $i . '</a></li>';
+						$page_string .= '<li class="page-item active"><span class="page-link" aria-current="page">' . $i . '</span></li>';
 					}
 					else
 					{
@@ -1294,7 +1322,7 @@ function nv_alias_page( $title, $base_url, $num_items, $per_page, $on_page, $add
 			{
 				if( $i == $on_page )
 				{
-					$page_string .= '<li class="page-item active"><a class="page-link" href="#">' . $i . '</a></li>';
+					$page_string .= '<li class="page-item active"><span class="page-link" aria-current="page">' . $i . '</span></li>';
 				}
 				else
 				{
@@ -1310,7 +1338,7 @@ function nv_alias_page( $title, $base_url, $num_items, $per_page, $on_page, $add
 		{
 			if( $i == $on_page )
 			{
-				$page_string .= '<li class="page-item active"><a class="page-link" href="#">' . $i . '</a><li>';
+				$page_string .= '<li class="page-item active"><span class="page-link" aria-current="page">' . $i . '</span></li>';
 			}
 			else
 			{
@@ -1325,20 +1353,20 @@ function nv_alias_page( $title, $base_url, $num_items, $per_page, $on_page, $add
 		if( $on_page > 1 )
 		{
 			$href = ( $on_page > 2 ) ? $base_url . '/page-' . ( $on_page - 1 ) : $base_url;
-			$page_string = '<li class="page-item"><a class="page-link" rel="prev" title="' . $title . ' ' . ( $on_page - 1 ) . '" href="' . $href . '">&laquo;</a></li>' . $page_string;
+			$page_string = '<li class="page-item"><a class="page-link" rel="prev" title="' . $title . ' ' . ( $on_page - 1 ) . '" aria-label="' . $lang_global['pageprev'] . '" href="' . $href . '">&laquo;</a></li>' . $page_string;
 		}
 		else
 		{
-			$page_string = '<li class="page-item disabled"><a class="page-link" href="#">&laquo;</a></li>' . $page_string;
+			$page_string = '<li class="page-item disabled"><span class="page-link" aria-disabled="true">&laquo;</span></li>' . $page_string;
 		}
 
 		if( $on_page < $total_pages )
 		{
-			$page_string .= '<li class="page-item"><a class="page-link" rel="next" title="' . $title . ' ' . ( $on_page + 1 ) . '" href="' . $base_url . '/page-' . ( $on_page + 1 ) . '">&raquo;</a></li>';
+			$page_string .= '<li class="page-item"><a class="page-link" rel="next" title="' . $title . ' ' . ( $on_page + 1 ) . '" aria-label="' . $lang_global['pagenext'] . '" href="' . $base_url . '/page-' . ( $on_page + 1 ) . '">&raquo;</a></li>';
 		}
 		else
 		{
-			$page_string .= '<li class="page-item disabled"><a class="page-link" href="#">&raquo;</a></li>';
+			$page_string .= '<li class="page-item disabled"><span class="page-link" aria-disabled="true">&raquo;</span></li>';
 		}
 	}
 

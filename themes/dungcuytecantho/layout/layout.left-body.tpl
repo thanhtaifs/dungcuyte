@@ -30,7 +30,7 @@
 					<ol class="breadcrumb-card">
 						<li class="sub-breadcrumb"><a href="{THEME_SITE_HREF}">{LANG.Home}</a></li>
 						<!-- BEGIN: loop -->
-						<li class="sub-breadcrumb"><a href="{BREADCRUMBS.link}" title="{BREADCRUMBS.title}">{BREADCRUMBS.title}</a></li>
+						<li class="sub-breadcrumb"><!-- BEGIN: link --><a href="{BREADCRUMBS.link}" title="{BREADCRUMBS.title}">{BREADCRUMBS.title}</a><!-- END: link --><!-- BEGIN: text --><span class="sub-breadcrumb__current" aria-current="page">{BREADCRUMBS.title}</span><!-- END: text --></li>
 						<!-- END: loop -->
 					</ol>
 				</nav>

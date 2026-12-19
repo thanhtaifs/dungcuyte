@@ -2,19 +2,19 @@
 <ul class="comment-list">
 	<!-- BEGIN: detail -->
 	<li class="media" id="cid_{COMMENT.cid}">
-		<a class="pull-left" href="#">
-			<img class="media-object" src="{COMMENT.photo}" alt="{COMMENT.post_name}" width="40"/>
-		</a>
+		<span class="pull-left">
+			<img class="media-object" src="{COMMENT.photo}" alt="{COMMENT.post_name}" width="40" height="40"/>
+		</span>
 		<div class="media-body">
 			<p>{COMMENT.content}</p>
 			<div class="comment-info clearfix">
 				<em class="pull-left fa fa-user">&nbsp;</em> <strong class="cm_item">{COMMENT.post_name} </strong>
 				<div class="pull-right text-right">
 					<ul class="comment-tool clearfix">
-						<!-- BEGIN: delete --><li><em class="fa fa-trash-o fa-lg">&nbsp;</em> <a href="javascript:void(0);" onclick="nv_commment_delete({COMMENT.cid}, '{COMMENT.check_like}')">{LANG.delete}</a></li><!-- END: delete -->
-						<li><em class="fa fa-reply">&nbsp;</em> <a href="javascript:void(0);" onclick="nv_commment_feedback({COMMENT.cid}, '{COMMENT.post_name}')">{LANG.feedback}</a></li>
-						<li><em class="fa fa-thumbs-o-up">&nbsp;</em> <a href="javascript:void(0);" onclick="nv_commment_like({COMMENT.cid}, '{COMMENT.check_like}', '1')">{LANG.like}</a> <span id="like{COMMENT.cid}">{COMMENT.likes}</span></li>
-						<li><em class="fa fa-thumbs-o-down">&nbsp;</em> <a href="javascript:void(0);" onclick="nv_commment_like({COMMENT.cid}, '{COMMENT.check_like}', '-1')">{LANG.dislike}</a> <span id="dislike{COMMENT.cid}">{COMMENT.dislikes}</span></li>
+						<!-- BEGIN: delete --><li><em class="fa fa-trash-o fa-lg">&nbsp;</em> <button type="button" class="btn-link" onclick="nv_commment_delete({COMMENT.cid}, '{COMMENT.check_like}')">{LANG.delete}</button></li><!-- END: delete -->
+						<li><em class="fa fa-reply">&nbsp;</em> <button type="button" class="btn-link" onclick="nv_commment_feedback({COMMENT.cid}, '{COMMENT.post_name}')">{LANG.feedback}</button></li>
+						<li><em class="fa fa-thumbs-o-up">&nbsp;</em> <button type="button" class="btn-link" onclick="nv_commment_like({COMMENT.cid}, '{COMMENT.check_like}', '1')">{LANG.like}</button> <span id="like{COMMENT.cid}">{COMMENT.likes}</span></li>
+						<li><em class="fa fa-thumbs-o-down">&nbsp;</em> <button type="button" class="btn-link" onclick="nv_commment_like({COMMENT.cid}, '{COMMENT.check_like}', '-1')">{LANG.dislike}</button> <span id="dislike{COMMENT.cid}">{COMMENT.dislikes}</span></li>
 					</ul>
 				</div>
 				<!-- BEGIN: emailcomm -->
@@ -44,10 +44,10 @@
 				<em class="pull-left fa fa-user">&nbsp;</em> <strong class="cm_item">{COMMENT.post_name} </strong>
 				<div class="pull-right text-right">
 					<ul class="comment-tool">
-						<!-- BEGIN: delete --><li><em class="fa fa-trash-o fa-lg">&nbsp;</em> <a href="javascript:void(0);" onclick="nv_commment_delete({COMMENT.cid}, '{COMMENT.check_like}')">{LANG.delete}</a></li><!-- END: delete -->
-						<li><em class="fa fa-reply">&nbsp;</em> <a href="javascript:void(0);" onclick="nv_commment_feedback({COMMENT.cid}, '{COMMENT.post_name}')">{LANG.feedback}</a></li>
-						<li><em class="fa fa-thumbs-o-up">&nbsp;</em> <a href="javascript:void(0);" onclick="nv_commment_like({COMMENT.cid}, '{COMMENT.check_like}', '1')">{LANG.like}</a> <span id="like{COMMENT.cid}">{COMMENT.likes}</span></li>
-						<li><em class="fa fa-thumbs-o-down">&nbsp;</em> <a href="javascript:void(0);" onclick="nv_commment_like({COMMENT.cid}, '{COMMENT.check_like}', '-1')">{LANG.dislike}</a> <span id="dislike{COMMENT.cid}">{COMMENT.dislikes}</span></li>
+						<!-- BEGIN: delete --><li><em class="fa fa-trash-o fa-lg">&nbsp;</em> <button type="button" class="btn-link" onclick="nv_commment_delete({COMMENT.cid}, '{COMMENT.check_like}')">{LANG.delete}</button></li><!-- END: delete -->
+						<li><em class="fa fa-reply">&nbsp;</em> <button type="button" class="btn-link" onclick="nv_commment_feedback({COMMENT.cid}, '{COMMENT.post_name}')">{LANG.feedback}</button></li>
+						<li><em class="fa fa-thumbs-o-up">&nbsp;</em> <button type="button" class="btn-link" onclick="nv_commment_like({COMMENT.cid}, '{COMMENT.check_like}', '1')">{LANG.like}</button> <span id="like{COMMENT.cid}">{COMMENT.likes}</span></li>
+						<li><em class="fa fa-thumbs-o-down">&nbsp;</em> <button type="button" class="btn-link" onclick="nv_commment_like({COMMENT.cid}, '{COMMENT.check_like}', '-1')">{LANG.dislike}</button> <span id="dislike{COMMENT.cid}">{COMMENT.dislikes}</span></li>
 					</ul>
 				</div>
 				<!-- BEGIN: emailcomm -->

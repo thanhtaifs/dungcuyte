@@ -64,7 +64,7 @@
                 <!-- END: compare -->
 
     			<!-- BEGIN: order -->
-    			<a href="javascript:void(0)" id="{ID}" title="{TITLE}" onclick="cartorder(this, {GROUP_REQUIE}, '{LINK}')"><button type="button" class="btn btn-primary btn-xs">{LANG.add_product}</button></a>
+    			<button type="button" id="{ID}" title="{TITLE}" onclick="cartorder(this, {GROUP_REQUIE}, '{LINK}')" class="btn btn-primary btn-xs">{LANG.add_product}</button>
     			<!-- END: order -->
 
 				<!-- BEGIN: product_empty -->
@@ -72,7 +72,7 @@
                 <!-- END: product_empty -->
 
                 <!-- BEGIN: wishlist -->
-                <a href="javascript:void(0)" title="{TITLE}" ><button type="button" onclick="wishlist({ID}, this)" class="btn btn-primary btn-xs <!-- BEGIN: disabled -->disabled<!-- END: disabled -->">{LANG.wishlist}</button></a>
+                <button type="button" title="{TITLE}" onclick="wishlist({ID}, this)" class="btn btn-primary btn-xs <!-- BEGIN: disabled -->disabled<!-- END: disabled -->">{LANG.wishlist}</button>
                 <!-- END: wishlist -->
     		</div>
 		</div>

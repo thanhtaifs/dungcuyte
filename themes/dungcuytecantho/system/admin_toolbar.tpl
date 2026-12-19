@@ -9,7 +9,7 @@
 		<li><em class="fa fa-lg fa-key">&nbsp;</em><a href="{URL_MODULE}" title="{GLANG.admin_module_sector}"><span>{GLANG.admin_module_sector}</span></a></li>
 		<!-- END: is_modadmin -->
 		<li><em class="fa fa-lg fa-user">&nbsp;</em><a href="{URL_AUTHOR}" title="{GLANG.your_account}"><span>{GLANG.your_account}</span></a></li>
-		<li><em class="fa fa-lg fa-sign-out">&nbsp;</em><a href="javascript:void(0);" onclick="nv_admin_logout();" title="{GLANG.logout}"><span>{GLANG.logout}</span></a></li>
+		<li><em class="fa fa-lg fa-sign-out">&nbsp;</em><button type="button" class="btn-link nv-toolbar-logout" style="color:inherit;padding:2px 6px;min-width:24px;min-height:24px;border:0;background:none;display:inline-flex;align-items:center;" onclick="nv_admin_logout();" title="{GLANG.logout}"><span>{GLANG.logout}</span></button></li>
 	</ul>
 	<ul class="pull-left clearfix">
 		<li>

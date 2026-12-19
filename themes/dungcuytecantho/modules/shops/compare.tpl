@@ -36,7 +36,7 @@
 							<!-- END: contact -->
 							<div class="compare-actions">
 								<!-- BEGIN: order -->
-								<a href="javascript:void(0)" id="{id}" title="{title_pro}" onclick="cartorder(this, {GROUP_REQUIE}, '{LINK}')"><button type="button" class="btn btn-primary btn-xs">{LANG.add_product}</button></a>
+								<button type="button" id="{id}" title="{title_pro}" onclick="cartorder(this, {GROUP_REQUIE}, '{LINK}')" class="btn btn-primary btn-xs">{LANG.add_product}</button>
 								<!-- END: order -->
 								<!-- BEGIN: product_empty -->
 								<button class="btn btn-danger disabled btn-xs">{LANG.product_empty}</button>

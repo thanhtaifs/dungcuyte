@@ -71,13 +71,27 @@ if( ! nv_function_exists( 'nv_block_mobile_menu' ) )
 						$row['target'] = ' onclick="this.target=\'_blank\'"';
 				}
 
+				$raw_menu_link = trim( nv_unhtmlspecialchars( $row['link'] ) );
+				if( $raw_menu_link === '' || $raw_menu_link === '#' || stripos( $raw_menu_link, 'javascript:' ) === 0 )
+				{
+					$resolved_menu_link = NV_BASE_SITEURL . 'index.php?' . NV_LANG_VARIABLE . '=' . NV_LANG_DATA;
+				}
+				elseif( $raw_menu_link === 'dia-diem-cua-hang-Huynh-Gia' )
+				{
+					$resolved_menu_link = nv_url_rewrite( NV_BASE_SITEURL . 'index.php?' . NV_LANG_VARIABLE . '=' . NV_LANG_DATA . '&' . NV_NAME_VARIABLE . '=contact', true );
+				}
+				else
+				{
+					$resolved_menu_link = nv_url_rewrite( $raw_menu_link, true );
+				}
+
 				$array_menu[$row['parentid']][$row['id']] = array(
 					'id' => $row['id'],
 					'title' => $row['title'],
 					'title_trim' => nv_clean60( $row['title'], $block_config['title_length'] ),
 					'target' => $row['target'],
 					'note' => empty( $row['note'] ) ? $row['title'] : $row['note'],
-					'link' => nv_url_rewrite( nv_unhtmlspecialchars( $row['link'] ), true ),
+					'link' => $resolved_menu_link,
 					'icon' => ( empty( $row['icon'] ) ) ? '' : NV_BASE_SITEURL . NV_UPLOADS_DIR . '/menu/' . $row['icon'],
 					'css' => $row['css'],
 					'active_type' => $row['active_type']

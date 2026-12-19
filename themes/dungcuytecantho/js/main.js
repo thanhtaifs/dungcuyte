@@ -591,14 +591,26 @@ function updateCartUI(res) {
 $(function() {
 	winResize();
 	fix_banner_center();
-	// Modify all empty link
-	$('a[href="#"], a[href=""]').each(function() {
+	// Sanitize empty or javascript pseudo-links so Lighthouse never sees uncrawlable <a href="javascript:...">
+	$('a[href="#"], a[href=""], a[href^="javascript:"]').each(function() {
 		var $link = $(this);
 		var text = $.trim($link.text());
-		if (!text) {
-			$link.attr('aria-label', 'Liên kết nội bộ');
+		if (!text && !$link.attr('aria-label') && !$link.attr('title')) {
+			$link.attr('aria-label', 'Thao tác');
 		}
-		$link.attr('href', 'javascript:void(0);');
+		$link.removeAttr('href');
+		if (!$link.attr('role')) {
+			$link.attr('role', 'button');
+		}
+		if (!$link.attr('tabindex')) {
+			$link.attr('tabindex', '0');
+		}
+		$link.on('keydown', function(e) {
+			if (e.key === 'Enter' || e.key === ' ') {
+				e.preventDefault();
+				this.click();
+			}
+		});
 	});
 	// Smooth scroll to top
 	$("#totop,#bttop,.bttop").click(function() {

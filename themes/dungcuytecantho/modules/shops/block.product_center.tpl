@@ -56,7 +56,7 @@
             <!-- END: contact -->
 
             <!-- BEGIN: compare -->
-            <p><input type="checkbox" value="{ID}"{ch} onclick="nv_compare({ID});" id="compare_{ID}"/><a href="#" onclick="nv_compare_click();" >&nbsp;{LANG.compare}</a></p>
+            <p><input type="checkbox" value="{ID}"{ch} onclick="nv_compare({ID});" id="compare_{ID}"/><button type="button" class="btn-link" onclick="nv_compare_click();">{LANG.compare}</button></p>
             <!-- END: compare -->
         </div>
     </div>

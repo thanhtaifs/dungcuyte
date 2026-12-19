@@ -97,7 +97,7 @@
                 <!-- END: compare -->
 
     			<!-- BEGIN: order -->
-    			<a href="javascript:void(0)" id="{id}" title="{title_pro}" onclick="addToCart({id})"><button class="btn btn-primary btn-xs">{LANG.add_product}</button></a>
+    			<button type="button" id="{id}" title="{title_pro}" onclick="addToCart({id})" class="btn btn-primary btn-xs">{LANG.add_product}</button>
     			<!-- END: order -->
 
 				<!-- BEGIN: contact_order -->
@@ -105,7 +105,7 @@
                 <!-- END: contact_order -->
 
                 <!-- BEGIN: wishlist -->
-                <a href="javascript:void(0)" title="{title_pro}" ><button type="button" onclick="wishlist({id}, this)" class="btn btn-primary btn-xs <!-- BEGIN: disabled -->disabled<!-- END: disabled -->">{LANG.wishlist}</button></a>
+                <button type="button" title="{title_pro}" onclick="wishlist({id}, this)" class="btn btn-primary btn-xs <!-- BEGIN: disabled -->disabled<!-- END: disabled -->">{LANG.wishlist}</button>
                 <!-- END: wishlist -->
     		</div>
 		</div>

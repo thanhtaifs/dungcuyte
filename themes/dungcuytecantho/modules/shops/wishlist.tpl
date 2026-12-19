@@ -50,14 +50,14 @@
                 <!-- END: contact -->
 
                 <!-- BEGIN: compare -->
-                <p><input type="checkbox" value="{ID}"{ch} onclick="nv_compare({ID});" id="compare_{ID}"/><a href="#" onclick="nv_compare_click();" >&nbsp;{LANG.compare}</a></p>
+                <p><input type="checkbox" value="{ID}"{ch} onclick="nv_compare({ID});" id="compare_{ID}"/><button type="button" class="btn-link" onclick="nv_compare_click();">{LANG.compare}</button></p>
                 <!-- END: compare -->
 
                 <div class="clearfix">
                     <!-- BEGIN: order -->
-                    <a href="javascript:void(0)" id="{ID}" title="{TITLE}" onclick="cartorder(this, {GROUP_REQUIE}, '{LINK}')"><button type="button" class="btn btn-primary btn-xs">{LANG.add_product}</button></a>
+                    <button type="button" id="{ID}" title="{TITLE}" onclick="cartorder(this, {GROUP_REQUIE}, '{LINK}')" class="btn btn-primary btn-xs">{LANG.add_product}</button>
                     <!-- END: order -->
-                    <a href="javascript:void(0)" title="{LANG.wishlist_del_item}" onclick="wishlist_del_item({ID})" class="btn btn-danger btn-xs">{LANG.wishlist_del_item}</a>
+                    <button type="button" title="{LANG.wishlist_del_item}" onclick="wishlist_del_item({ID})" class="btn btn-danger btn-xs">{LANG.wishlist_del_item}</button>
                 </div>
             </div>
         </div>

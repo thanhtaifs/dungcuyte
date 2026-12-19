@@ -27,13 +27,13 @@
 		</div>
 		<ul class="list-inline news-detail-actions">
 			<!-- BEGIN: allowed_send -->
-			<li><a rel="nofollow" title="{LANG.sendmail}" href="javascript:void(0);" onclick="nv_open_browse('{URL_SENDMAIL}','{TITLE}',650,500,'resizable=no,scrollbars=yes,toolbar=no,location=no,status=no');return false"><em class="fa fa-envelope fa-lg">&nbsp;</em></a></li>
+			<li><a rel="nofollow" title="{LANG.sendmail}" aria-label="{LANG.sendmail}" href="{URL_SENDMAIL}" onclick="nv_open_browse('{URL_SENDMAIL}','{TITLE}',650,500,'resizable=no,scrollbars=yes,toolbar=no,location=no,status=no');return false"><em class="fa fa-envelope fa-lg" aria-hidden="true">&nbsp;</em></a></li>
 			<!-- END: allowed_send -->
 			<!-- BEGIN: allowed_print -->
-			<li><a title="{LANG.print}" href="javascript: void(0)" onclick="nv_open_browse('{URL_PRINT}','{TITLE}',840,500,'resizable=yes,scrollbars=yes,toolbar=no,location=no,status=no');return false"><em class="fa fa-print fa-lg">&nbsp;</em></a></li>
+			<li><a rel="nofollow" title="{LANG.print}" aria-label="{LANG.print}" href="{URL_PRINT}" onclick="nv_open_browse('{URL_PRINT}','{TITLE}',840,500,'resizable=yes,scrollbars=yes,toolbar=no,location=no,status=no');return false"><em class="fa fa-print fa-lg" aria-hidden="true">&nbsp;</em></a></li>
 			<!-- END: allowed_print -->
 			<!-- BEGIN: allowed_save -->
-			<li><a title="{LANG.savefile}" href="{URL_SAVEFILE}"><em class="fa fa-save fa-lg">&nbsp;</em></a></li>
+			<li><a title="{LANG.savefile}" aria-label="{LANG.savefile}" href="{URL_SAVEFILE}"><em class="fa fa-save fa-lg" aria-hidden="true">&nbsp;</em></a></li>
 			<!-- END: allowed_save -->
 		</ul>
 		<hr class="clear"/>
