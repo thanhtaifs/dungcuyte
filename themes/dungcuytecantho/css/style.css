@@ -12639,7 +12639,7 @@ body {
   flex-direction: column;
   justify-content: center;
   min-width: 0;
-  padding: 4px 10px 4px 0;
+  padding: 2px 5px 2px 0;
 }
 .why-choose-us__eyebrow {
   margin-bottom: 10px;
@@ -12748,6 +12748,7 @@ body {
 }
 .testimonials__head {
   max-width: 760px;
+  padding-top: 8px;
   margin: 0 auto 22px;
   text-align: center;
 }
@@ -12806,14 +12807,14 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 14px;
+  margin-bottom: 6px;
 }
 .testimonial-card__quote {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 46px;
-  height: 46px;
+  height: 32px;
   flex: 0 0 46px;
   margin-bottom: 0;
   border-radius: 10px;
@@ -12961,13 +12962,13 @@ body {
     max-width: 100%;
   }
 .testimonials__head {
-    margin-bottom: 18px;
+    margin-bottom: 9px;
   }
 .testimonials h2 {
     font-size: 22px;
   }
 .testimonial-card {
-    padding: 20px 18px 18px;
+    padding: 10px 9px 9px;
   }
 }
 
