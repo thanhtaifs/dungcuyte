@@ -29,7 +29,12 @@
 						<!-- END: adddefault -->
 					</select>
 				</td>
-				<td class="text-center"><i class="fa fa-edit fa-lg">&nbsp;</i><a href="{NV_BASE_ADMINURL}index.php?{NV_NAME_VARIABLE}={MODULE_NAME}&amp;{NV_OP_VARIABLE}={OP}&amp;bid={ROW.bid}#edit">{GLANG.edit}</a> &nbsp;-&nbsp;<i class="fa fa-trash-o fa-lg">&nbsp;</i><a href="javascript:void(0);" onclick="nv_del_block_cat({ROW.bid})">{GLANG.delete}</a></td>
+				<td class="text-center nv-col-actions">
+					<div class="nv-act-group">
+						<a class="nv-act-btn nv-act-btn--edit" href="{NV_BASE_ADMINURL}index.php?{NV_NAME_VARIABLE}={MODULE_NAME}&amp;{NV_OP_VARIABLE}={OP}&amp;bid={ROW.bid}#edit"><em class="fa fa-pencil" aria-hidden="true"></em><span>{GLANG.edit}</span></a>
+						<button type="button" class="btn-link nv-act-btn nv-act-btn--delete" onclick="nv_del_block_cat({ROW.bid})"><em class="fa fa-trash-o" aria-hidden="true"></em><span>{GLANG.delete}</span></button>
+					</div>
+				</td>
 			</tr>
 			<!-- END: loop -->
 		</tbody>

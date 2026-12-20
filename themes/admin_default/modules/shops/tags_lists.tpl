@@ -28,9 +28,11 @@
 					<!-- END: incomplete -->
 				</td>
 				<td class="text-center">{ROW.numpro}</td>
-				<td class="text-center">
-					<em class="fa fa-edit fa-lg">&nbsp;</em> <a href="{ROW.url_edit}">{GLANG.edit}</a> &nbsp;
-					<em class="fa fa-trash-o fa-lg">&nbsp;</em> <a href="javascript:void(0);" onclick="nv_del_tags({ROW.tid})">{GLANG.delete}</a>
+				<td class="text-center nv-col-actions">
+					<div class="nv-act-group">
+						<a class="nv-act-btn nv-act-btn--edit" href="{ROW.url_edit}"><em class="fa fa-pencil" aria-hidden="true"></em><span>{GLANG.edit}</span></a>
+						<button type="button" class="btn-link nv-act-btn nv-act-btn--delete" onclick="nv_del_tags({ROW.tid})"><em class="fa fa-trash-o" aria-hidden="true"></em><span>{GLANG.delete}</span></button>
+					</div>
 				</td>
 			</tr>
 			<!-- END: loop -->

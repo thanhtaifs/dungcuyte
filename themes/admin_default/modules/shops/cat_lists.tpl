@@ -59,12 +59,12 @@
 						<!-- END: newday -->
 					</select>
 				</td>
-				<td class="text-center">
-					<i class="fa fa-plus fa-lg">&nbsp;</i><a href="{NV_BASE_ADMINURL}index.php?{NV_NAME_VARIABLE}={MODULE_NAME}&amp;{NV_OP_VARIABLE}=content&amp;catid={ROW.catid}&amp;parentid={ROW.parentid}">{LANG.content_add}</a>
-					&nbsp;
-					<i class="fa fa-edit fa-lg">&nbsp;</i><a href="{NV_BASE_ADMINURL}index.php?{NV_NAME_VARIABLE}={MODULE_NAME}&amp;{NV_OP_VARIABLE}=cat&amp;catid={ROW.catid}&amp;parentid={ROW.parentid}#edit">{GLANG.edit}</a>
-					&nbsp;
-					<i class="fa fa-trash-o fa-lg">&nbsp;</i><a href="javascript:void(0);" onclick="nv_del_cat({ROW.catid})">{GLANG.delete}</a>
+				<td class="text-center nv-col-actions">
+					<div class="nv-act-group">
+						<a class="nv-act-btn nv-act-btn--add" href="{NV_BASE_ADMINURL}index.php?{NV_NAME_VARIABLE}={MODULE_NAME}&amp;{NV_OP_VARIABLE}=content&amp;catid={ROW.catid}&amp;parentid={ROW.parentid}"><em class="fa fa-plus" aria-hidden="true"></em><span>{LANG.content_add}</span></a>
+						<a class="nv-act-btn nv-act-btn--edit" href="{NV_BASE_ADMINURL}index.php?{NV_NAME_VARIABLE}={MODULE_NAME}&amp;{NV_OP_VARIABLE}=cat&amp;catid={ROW.catid}&amp;parentid={ROW.parentid}#edit"><em class="fa fa-pencil" aria-hidden="true"></em><span>{GLANG.edit}</span></a>
+						<button type="button" class="btn-link nv-act-btn nv-act-btn--delete" onclick="nv_del_cat({ROW.catid})"><em class="fa fa-trash-o" aria-hidden="true"></em><span>{GLANG.delete}</span></button>
+					</div>
 				</td>
 			</tr>
 			<!-- END: loop -->

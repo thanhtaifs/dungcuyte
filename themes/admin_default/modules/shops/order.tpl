@@ -95,14 +95,27 @@
 				</td>
 				<td align="right">{DATA.order_total} {DATA.unit_total}</td>
 				<td>{DATA.status_payment}</td>
-				<td class="text-center"><em class="fa fa-edit fa-lg">&nbsp;</em><a href="{link_view}" title="">{LANG.view}</a><!-- BEGIN: delete --> &nbsp;-&nbsp;<em class="fa fa-trash-o fa-lg">&nbsp;</em><a href="{link_del}" class="delete" title="">{LANG.del}</a><!-- END: delete --></td>
+				<td class="text-center nv-col-actions">
+					<div class="nv-act-group">
+						<a class="nv-act-btn nv-act-btn--view" href="{link_view}" title="{LANG.view}"><em class="fa fa-eye" aria-hidden="true"></em><span>{LANG.view}</span></a>
+						<!-- BEGIN: delete -->
+						<a href="{link_del}" class="delete nv-act-btn nv-act-btn--delete" title="{LANG.del}"><em class="fa fa-trash-o" aria-hidden="true"></em><span>{LANG.del}</span></a>
+						<!-- END: delete -->
+					</div>
+				</td>
 			</tr>
 			<!-- END: row -->
 		</tbody>
 		<tfoot>
 			<tr>
-				<td colspan="2"><i class="fa fa-check-square-o">&nbsp;</i><a href="#" id="checkall">{LANG.prounit_select}</a> - <i class="fa fa-square-o">&nbsp;</i><a href="#" id="uncheckall">{LANG.prounit_unselect}</a> - <i class="fa fa-trash-o">&nbsp;</i><a href="#" id="delall">{LANG.prounit_del_select}</a></td>
-				<td colspan="5">{PAGES}</td>
+				<td colspan="4">
+					<div class="nv-act-group nv-act-group--left">
+						<a href="#" id="checkall" class="nv-act-btn nv-act-btn--neutral"><em class="fa fa-check-square-o" aria-hidden="true"></em><span>{LANG.prounit_select}</span></a>
+						<a href="#" id="uncheckall" class="nv-act-btn nv-act-btn--neutral"><em class="fa fa-square-o" aria-hidden="true"></em><span>{LANG.prounit_unselect}</span></a>
+						<a href="#" id="delall" class="nv-act-btn nv-act-btn--delete"><em class="fa fa-trash-o" aria-hidden="true"></em><span>{LANG.prounit_del_select}</span></a>
+					</div>
+				</td>
+				<td colspan="3" class="text-right">{PAGES}</td>
 			</tr>
 		</tfoot>
 	</table>

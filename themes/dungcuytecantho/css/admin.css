@@ -9,61 +9,146 @@
 #toolbar{
 	position:fixed;
 	z-index:1000;
-	-webkit-box-shadow: 0 -2px 4px rgba(0,0,0,.1);
-	box-shadow: 0 -2px 4px rgba(0,0,0,.1);
+	display:flex;
+	align-items:center;
+	justify-content:space-between;
+	flex-wrap:wrap;
+	gap:8px 16px;
 	width:100%;
-	background-color: #e6f5fc;
-	border-top: 1px solid #ccc;
+	min-height:42px;
+	padding:6px 16px;
+	background:rgba(255,255,255,.97);
+	backdrop-filter:blur(8px);
+	-webkit-backdrop-filter:blur(8px);
+	border-top:1px solid #d8e8d2;
+	box-shadow:0 -4px 16px rgba(23,48,26,.08);
 	bottom:0;
 	left:0;
-	height:34px;
-	overflow:hidden;
+	color:#17301a;
+	font-size:12.5px;
 }
 #toolbar ul{
 	list-style:none;
 	padding:0;
-	margin:4px 20px;
+	margin:0;
+	display:flex;
+	align-items:center;
+	flex-wrap:wrap;
+	gap:6px;
+}
+#toolbar ul.pull-right{
+	order:2;
+	float:none!important;
+}
+#toolbar ul.pull-left{
+	order:1;
+	float:none!important;
 }
 #toolbar ul li{
-	float:left;
-	margin-left:10px;
-	white-space: nowrap;
+	float:none;
+	margin:0;
+	white-space:nowrap;
+	display:inline-flex;
+	align-items:center;
+	gap:6px;
 }
+#toolbar .nv-toolbar__btn,
 #toolbar ul li a,
 #toolbar ul li button.btn-link{
 	display:inline-flex;
 	align-items:center;
-	min-width:24px;
-	min-height:24px;
-	padding:2px 6px;
+	justify-content:center;
+	gap:6px;
+	min-width:28px;
+	min-height:28px;
+	padding:4px 11px;
+	border:1px solid #d8e8d2;
+	border-radius:999px;
+	background:#f7fff4;
+	color:#185e1d;
+	font-size:12px;
+	font-weight:600;
+	line-height:1.25;
+	text-decoration:none;
+	cursor:pointer;
+	transition:background-color .15s ease, border-color .15s ease, color .15s ease;
+}
+#toolbar .nv-toolbar__btn:hover,
+#toolbar .nv-toolbar__btn:focus-visible,
+#toolbar ul li a:hover,
+#toolbar ul li a:focus-visible{
+	background:#eaf7e6;
+	border-color:#1b6b20;
+	color:#124a16;
+	text-decoration:none;
+}
+#toolbar .nv-toolbar__btn--primary{
+	background:#1b6b20;
+	border-color:#1b6b20;
+	color:#fff;
+}
+#toolbar .nv-toolbar__btn--primary:hover,
+#toolbar .nv-toolbar__btn--primary:focus-visible{
+	background:#145418;
+	border-color:#145418;
+	color:#fff;
+}
+#toolbar .nv-toolbar__btn--danger,
+#toolbar .nv-toolbar-logout{
+	background:#fef2f2;
+	border-color:#fecaca;
+	color:#b91c1c;
+}
+#toolbar .nv-toolbar__btn--danger:hover,
+#toolbar .nv-toolbar__btn--danger:focus-visible,
+#toolbar .nv-toolbar-logout:hover,
+#toolbar .nv-toolbar-logout:focus-visible{
+	background:#dc2626;
+	border-color:#dc2626;
+	color:#fff;
+}
+#toolbar .nv-toolbar__btn:focus-visible{
+	outline:2px solid #1b6b20;
+	outline-offset:2px;
+}
+#toolbar .nv-toolbar__levels{
+	display:inline-flex;
+	align-items:center;
+	gap:2px;
+	color:#1b6b20;
+}
+#toolbar .nv-toolbar__stats{
+	color:#526056;
+	font-size:11.5px;
 }
 .zalo-button-wrapper{
-	bottom:50px !important;
-}
-#toolbar ul li:first-child{
-	margin-left:0;
+	bottom:58px !important;
 }
 #toolbar .no-level{
-	color:#999;
+	color:#9ca3af;
 }
 
 /* DRAG BLOCK */
 .column {
-	border: 1px solid red;
+	border: 1px dashed #1b6b20;
 	height: auto !important;
 	min-height: 50px;
-	width: 100%
+	width: 100%;
+	border-radius: 6px;
 }
 
 .portlet {
-	border: 1px solid navy;
-	margin: 1px
+	border: 1px solid #86c989;
+	border-radius: 6px;
+	margin: 2px;
 }
 
 .ui-sortable-placeholder {
-	border: 1px dotted #000;
+	border: 1px dashed #1b6b20;
+	background: #f0faec;
 	height: 50px !important;
-	visibility: visible !important
+	visibility: visible !important;
+	border-radius: 6px;
 }
 
 .ui-sortable-placeholder * {
@@ -74,31 +159,47 @@
 	#toolbar{
 		position:relative;
 		height:auto;
+		padding:10px 12px;
+		flex-direction:column;
+		align-items:stretch;
+		gap:8px;
 	}
-	#toolbar .pull-left, #toolbar .pull-right{
-		float:none!important
+	#toolbar ul.pull-left,
+	#toolbar ul.pull-right{
+		float:none!important;
+		order:0;
+		width:100%;
+	}
+	#toolbar ul.nv-toolbar__actions{
+		gap:6px;
 	}
 	#toolbar ul li{
-		width:100%;
+		width:auto;
 		margin:0;
-		border-bottom:1px #C2E7F8 solid;
-		padding:6px 0 5px 0;
-		-webkit-box-shadow: 0 1px 1px rgba(255,255,255,.9);
-		box-shadow: 0 1px 1px rgba(255,255,255,.9);
+		border-bottom:0;
+		padding:0;
+		box-shadow:none;
+	}
+	#toolbar ul.nv-toolbar__meta{
+		justify-content:space-between;
+		padding-bottom:6px;
+		border-bottom:1px solid #e5efe2;
+	}
+	.zalo-button-wrapper{
+		bottom:20px !important;
 	}
 }
 
 @media (min-width: 992px) and (max-width: 1199px) {
-	#toolbar ul li{
-		float:left;
-		margin-left:5px;
+	#toolbar{
+		padding:6px 10px;
 	}
-	#toolbar ul{
-		margin:5px;
+	#toolbar .nv-toolbar__btn{
+		padding:4px 9px;
 	}
 }
 @media (min-width:992px){
 	#wraper{
-		margin-bottom:28px;
+		margin-bottom:46px;
 	}
 }

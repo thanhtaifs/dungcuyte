@@ -16034,7 +16034,7 @@ img[width][height] {
 #maincontent.site-main--catalog #category .category-group-section .current-price,
 .shop-detail .product-price--contact .current-price,
 .cart-suggestion-body strong {
-  color: #c4161c;
+  color: #FF0000;
 }
 
 /* Green foreground text on white / light-green backgrounds (contrast >= 6.4:1) */
@@ -16193,14 +16193,57 @@ img[width][height] {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 24px;
-  min-height: 24px;
+  gap: 5px;
+  min-width: 28px;
+  min-height: 28px;
+  padding: 3px 8px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #f8fafc;
+  color: #334155;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.25;
+  text-decoration: none;
+  transition: background-color .14s ease, border-color .14s ease, color .14s ease;
+}
+
+.nv-admin-action-btn.nv-act-btn--icon {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+}
+
+.nv-admin-action-btn.nv-act-btn--edit {
+  background: #eff6ff;
+  border-color: #bfdbfe;
+  color: #1d4ed8;
+}
+
+.nv-admin-action-btn.nv-act-btn--edit:hover,
+.nv-admin-action-btn.nv-act-btn--edit:focus {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+}
+
+.nv-admin-action-btn.nv-act-btn--delete {
+  background: #fef2f2;
+  border-color: #fecaca;
+  color: #b91c1c;
+}
+
+.nv-admin-action-btn.nv-act-btn--delete:hover,
+.nv-admin-action-btn.nv-act-btn--delete:focus {
+  background: #dc2626;
+  border-color: #dc2626;
+  color: #ffffff;
 }
 
 /* Fix WCAG 2.5.8 target-size for Admin Toolbar logout button & Zalo floating button overlap */
 #toolbar {
   height: auto;
-  min-height: 34px;
+  min-height: 42px;
 }
 
 #toolbar ul li a,
@@ -16208,12 +16251,18 @@ img[width][height] {
 #toolbar .nv-toolbar-logout {
   display: inline-flex;
   align-items: center;
-  min-width: 24px;
-  min-height: 24px;
-  padding: 2px 6px;
+  min-width: 28px;
+  min-height: 28px;
+  padding: 4px 11px;
   line-height: 1.25;
 }
 
 body:has(#toolbar) .zalo-button-wrapper {
-  bottom: 50px;
+  bottom: 58px;
+}
+
+@media (max-width: 991px) {
+  body:has(#toolbar) .zalo-button-wrapper {
+    bottom: 20px;
+  }
 }

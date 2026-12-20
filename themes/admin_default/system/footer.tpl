@@ -1,5 +1,5 @@
 <script type="text/javascript" src="{NV_BASE_SITEURL}themes/dungcuytecantho/js/bootstrap.min.js"></script>
-<script type="text/javascript" src="{NV_BASE_SITEURL}themes/{NV_ADMIN_THEME}/js/main.js"></script>
+<script type="text/javascript" src="{NV_BASE_SITEURL}themes/{NV_ADMIN_THEME}/js/main.js?v=20261220-adminbtn"></script>
 <!-- BEGIN: notification_js -->
 <script type="text/javascript" src="{NV_BASE_SITEURL}themes/admin_default/js/notification.js"></script>
 <script type="text/javascript" src="{NV_BASE_SITEURL}js/jquery/timeago/jquery.timeago.js"></script>

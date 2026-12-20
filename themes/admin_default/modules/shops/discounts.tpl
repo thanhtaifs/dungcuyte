@@ -53,7 +53,12 @@
 						</tbody>
 					</table></td>
 					<td class="text-center"><label <!-- BEGIN: detail -->class="label label-danger"<!-- END: detail -->>{VIEW.detail}</label></td>
-					<td class="text-center"><i class="fa fa-edit fa-lg">&nbsp;</i><a href="{VIEW.link_edit}">{LANG.edit}</a> - <em class="fa fa-trash-o fa-lg">&nbsp;</em><a href="{VIEW.link_delete}" onclick="return confirm(nv_is_del_confirm[0]);">{LANG.delete}</a></td>
+					<td class="text-center nv-col-actions">
+						<div class="nv-act-group">
+							<a class="nv-act-btn nv-act-btn--edit" href="{VIEW.link_edit}"><em class="fa fa-pencil" aria-hidden="true"></em><span>{LANG.edit}</span></a>
+							<a class="nv-act-btn nv-act-btn--delete" href="{VIEW.link_delete}" onclick="return confirm(nv_is_del_confirm[0]);"><em class="fa fa-trash-o" aria-hidden="true"></em><span>{LANG.delete}</span></a>
+						</div>
+					</td>
 				</tr>
 				<!-- END: loop -->
 			</tbody>

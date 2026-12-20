@@ -109,3 +109,336 @@ input[type=radio]:checked:before { background-color: var(--admin-primary); }
 /* Login uses the same accent while preserving its compact legacy layout. */
 #login-content h3 { color: var(--admin-primary-dark); }
 #login-content { border-color: var(--admin-border); }
+
+/* ============================================================
+   LIGHTWEIGHT MODERN ADMIN BUTTONS & ACTION PILLS (2026-12-20)
+   Clean, easy-to-click, soft-tinted semantics & zero visual bloat
+   ============================================================ */
+
+/* Unified base style for all Bootstrap admin buttons */
+#contentmod .btn,
+#info_tab .btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 5px;
+	min-height: 30px;
+	padding: 5px 12px;
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 1.3;
+	border-radius: 6px;
+	box-shadow: none;
+	text-shadow: none;
+	background-image: none;
+	transition: background-color .15s ease, border-color .15s ease, color .15s ease, box-shadow .15s ease;
+	cursor: pointer;
+}
+#contentmod .btn-xs,
+#info_tab .btn-xs {
+	min-height: 26px;
+	padding: 3px 9px;
+	font-size: 11.5px;
+}
+#contentmod .btn-sm,
+#info_tab .btn-sm {
+	min-height: 28px;
+	padding: 4px 10px;
+	font-size: 12px;
+}
+#contentmod .btn:focus-visible,
+#info_tab .btn:focus-visible,
+.nv-act-btn:focus-visible {
+	outline: 2px solid var(--admin-primary);
+	outline-offset: 2px;
+}
+
+/* Primary */
+#contentmod .btn-primary,
+#info_tab .btn-primary {
+	background-color: #1f7a25;
+	border-color: #1a6620;
+	color: #fff;
+}
+#contentmod .btn-primary:hover,
+#contentmod .btn-primary:focus,
+#info_tab .btn-primary:hover,
+#info_tab .btn-primary:focus {
+	background-color: #18601d;
+	border-color: #145018;
+	color: #fff;
+	box-shadow: 0 2px 6px rgba(24, 96, 29, .22);
+}
+
+/* Default (clean light hairline) */
+#contentmod .btn-default,
+#info_tab .btn-default {
+	background-color: #fff;
+	border-color: #cbd5e1;
+	color: #334155;
+}
+#contentmod .btn-default:hover,
+#contentmod .btn-default:focus,
+#info_tab .btn-default:hover,
+#info_tab .btn-default:focus {
+	background-color: #f8fafc;
+	border-color: #94a3b8;
+	color: #0f172a;
+}
+
+/* Soft semantic Bootstrap variants */
+#contentmod .btn-success {
+	background-color: #16a34a;
+	border-color: #15803d;
+	color: #fff;
+}
+#contentmod .btn-success:hover,
+#contentmod .btn-success:focus {
+	background-color: #15803d;
+	border-color: #166534;
+	color: #fff;
+}
+
+#contentmod .btn-info {
+	background-color: #0284c7;
+	border-color: #0369a1;
+	color: #fff;
+}
+#contentmod .btn-info:hover,
+#contentmod .btn-info:focus {
+	background-color: #0369a1;
+	border-color: #075985;
+	color: #fff;
+}
+
+#contentmod .btn-warning {
+	background-color: #d97706;
+	border-color: #b45309;
+	color: #fff;
+}
+#contentmod .btn-warning:hover,
+#contentmod .btn-warning:focus {
+	background-color: #b45309;
+	border-color: #92400e;
+	color: #fff;
+}
+
+#contentmod .btn-danger {
+	background-color: #dc2626;
+	border-color: #b91c1c;
+	color: #fff;
+}
+#contentmod .btn-danger:hover,
+#contentmod .btn-danger:focus {
+	background-color: #b91c1c;
+	border-color: #991b1b;
+	color: #fff;
+	box-shadow: 0 2px 6px rgba(185, 28, 28, .22);
+}
+
+/* Keep input-group calendar/action buttons aligned seamlessly */
+#contentmod .input-group-btn > .btn {
+	min-height: 34px;
+	border-top-left-radius: 0;
+	border-bottom-left-radius: 0;
+}
+
+/* Table row action groups & soft pill buttons */
+#contentmod .table > tbody > tr > td,
+#contentmod .table > tfoot > tr > td {
+	vertical-align: middle;
+}
+#contentmod .table td.nv-col-actions {
+	white-space: nowrap;
+	text-align: center;
+}
+
+.nv-act-group {
+	display: inline-flex;
+	flex-wrap: nowrap;
+	align-items: center;
+	justify-content: center;
+	gap: 5px;
+	vertical-align: middle;
+}
+.nv-act-group--left {
+	justify-content: flex-start;
+	flex-wrap: wrap;
+}
+
+.nv-act-btn,
+button.nv-act-btn,
+button.btn-link.nv-act-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 5px;
+	min-width: 28px;
+	min-height: 28px;
+	padding: 3px 9px;
+	border: 1px solid #cbd5e1;
+	border-radius: 6px;
+	background: #f8fafc;
+	color: #334155 !important;
+	font-size: 12px;
+	font-weight: 500;
+	line-height: 1.25;
+	text-decoration: none !important;
+	white-space: nowrap;
+	cursor: pointer;
+	box-shadow: none;
+	transition: background-color .14s ease, border-color .14s ease, color .14s ease;
+}
+.nv-act-btn .fa {
+	font-size: 12.5px;
+	line-height: 1;
+	margin: 0 !important;
+}
+.nv-act-btn--icon,
+button.nv-act-btn--icon,
+button.btn-link.nv-act-btn--icon {
+	width: 28px;
+	height: 28px;
+	padding: 0;
+}
+
+/* Semantic light-tinted action pills (calm resting state, crisp hover) */
+.nv-act-btn--edit,
+button.btn-link.nv-act-btn--edit {
+	background: #eff6ff;
+	border-color: #bfdbfe;
+	color: #1d4ed8 !important;
+}
+.nv-act-btn--edit:hover,
+.nv-act-btn--edit:focus,
+button.btn-link.nv-act-btn--edit:hover,
+button.btn-link.nv-act-btn--edit:focus {
+	background: #2563eb;
+	border-color: #2563eb;
+	color: #fff !important;
+}
+
+.nv-act-btn--add,
+button.btn-link.nv-act-btn--add {
+	background: #f0fdf4;
+	border-color: #bbf7d0;
+	color: #15803d !important;
+}
+.nv-act-btn--add:hover,
+.nv-act-btn--add:focus,
+button.btn-link.nv-act-btn--add:hover,
+button.btn-link.nv-act-btn--add:focus {
+	background: #16a34a;
+	border-color: #16a34a;
+	color: #fff !important;
+}
+
+.nv-act-btn--view,
+button.btn-link.nv-act-btn--view {
+	background: #f0f9ff;
+	border-color: #bae6fd;
+	color: #0369a1 !important;
+}
+.nv-act-btn--view:hover,
+.nv-act-btn--view:focus,
+button.btn-link.nv-act-btn--view:hover,
+button.btn-link.nv-act-btn--view:focus {
+	background: #0284c7;
+	border-color: #0284c7;
+	color: #fff !important;
+}
+
+.nv-act-btn--copy,
+button.btn-link.nv-act-btn--copy {
+	background: #fffbeb;
+	border-color: #fde68a;
+	color: #b45309 !important;
+}
+.nv-act-btn--copy:hover,
+.nv-act-btn--copy:focus,
+button.btn-link.nv-act-btn--copy:hover,
+button.btn-link.nv-act-btn--copy:focus {
+	background: #d97706;
+	border-color: #d97706;
+	color: #fff !important;
+}
+
+.nv-act-btn--warehouse,
+button.btn-link.nv-act-btn--warehouse {
+	background: #f5f3ff;
+	border-color: #ddd6fe;
+	color: #6d28d9 !important;
+}
+.nv-act-btn--warehouse:hover,
+.nv-act-btn--warehouse:focus,
+button.btn-link.nv-act-btn--warehouse:hover,
+button.btn-link.nv-act-btn--warehouse:focus {
+	background: #7c3aed;
+	border-color: #7c3aed;
+	color: #fff !important;
+}
+
+.nv-act-btn--delete,
+button.btn-link.nv-act-btn--delete {
+	background: #fef2f2;
+	border-color: #fecaca;
+	color: #b91c1c !important;
+}
+.nv-act-btn--delete:hover,
+.nv-act-btn--delete:focus,
+button.btn-link.nv-act-btn--delete:hover,
+button.btn-link.nv-act-btn--delete:focus {
+	background: #dc2626;
+	border-color: #dc2626;
+	color: #fff !important;
+}
+
+.nv-act-btn--neutral,
+.nv-act-btn--settings,
+button.btn-link.nv-act-btn--neutral,
+button.btn-link.nv-act-btn--settings {
+	background: #f8fafc;
+	border-color: #cbd5e1;
+	color: #334155 !important;
+}
+.nv-act-btn--neutral:hover,
+.nv-act-btn--neutral:focus,
+.nv-act-btn--settings:hover,
+.nv-act-btn--settings:focus,
+button.btn-link.nv-act-btn--neutral:hover,
+button.btn-link.nv-act-btn--settings:hover {
+	background: #e2e8f0;
+	border-color: #94a3b8;
+	color: #0f172a !important;
+}
+
+/* Lighter, cleaner filter/search card */
+#contentmod .well {
+	background: #fff;
+	border: 1px solid var(--admin-border);
+	border-radius: 8px;
+	box-shadow: 0 2px 8px rgba(23, 48, 26, .04);
+}
+#contentmod .table {
+	background: #fff;
+	border-radius: 6px;
+}
+
+/* Quick top-bar icon buttons (#info_tab) */
+#info_tab .list-inline > li > a {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 28px;
+	height: 28px;
+	border-radius: 6px;
+	border: 1px solid var(--admin-border);
+	background: #fff;
+	color: var(--admin-primary-dark);
+	transition: background-color .14s ease, border-color .14s ease, color .14s ease;
+}
+#info_tab .list-inline > li > a:hover {
+	background: var(--admin-soft-strong);
+	border-color: var(--admin-primary);
+	color: var(--admin-primary-dark);
+}

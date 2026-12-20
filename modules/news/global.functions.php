@@ -174,7 +174,8 @@ function nv_archive_content_module( $id, $listcatid )
 function nv_link_edit_page( $id )
 {
 	global $lang_global, $module_name;
-	$link = "<em class=\"fa fa-edit fa-lg\">&nbsp;</em> <a href=\"" . NV_BASE_ADMINURL . "index.php?" . NV_LANG_VARIABLE . "=" . NV_LANG_DATA . "&amp;" . NV_NAME_VARIABLE . "=" . $module_name . "&amp;" . NV_OP_VARIABLE . "=content&amp;id=" . $id . "\">" . $lang_global['edit'] . "</a>";
+	$label = htmlspecialchars( $lang_global['edit'], ENT_QUOTES, 'UTF-8' );
+	$link = "<a class=\"nv-admin-action-btn nv-act-btn nv-act-btn--edit\" href=\"" . NV_BASE_ADMINURL . "index.php?" . NV_LANG_VARIABLE . "=" . NV_LANG_DATA . "&amp;" . NV_NAME_VARIABLE . "=" . $module_name . "&amp;" . NV_OP_VARIABLE . "=content&amp;id=" . $id . "\" title=\"" . $label . "\"><em class=\"fa fa-pencil\" aria-hidden=\"true\"></em><span>" . $lang_global['edit'] . "</span></a>";
 	return $link;
 }
 
@@ -187,7 +188,8 @@ function nv_link_edit_page( $id )
 function nv_link_delete_page( $id, $detail = 0)
 {
 	global $lang_global, $module_name;
-	$link = "<em class=\"fa fa-trash-o fa-lg\">&nbsp;</em> <a href=\"javascript:void(0);\" onclick=\"nv_del_content(" . $id . ", '" . md5( $id . session_id() ) . "','" . NV_BASE_ADMINURL . "', " . $detail . ")\">" . $lang_global['delete'] . "</a>";
+	$label = htmlspecialchars( $lang_global['delete'], ENT_QUOTES, 'UTF-8' );
+	$link = "<button type=\"button\" class=\"btn-link nv-admin-action-btn nv-act-btn nv-act-btn--delete\" onclick=\"nv_del_content(" . $id . ", '" . md5( $id . session_id() ) . "','" . NV_BASE_ADMINURL . "', " . $detail . ")\" title=\"" . $label . "\"><em class=\"fa fa-trash-o\" aria-hidden=\"true\"></em><span>" . $lang_global['delete'] . "</span></button>";
 	return $link;
 }
 
