@@ -442,3 +442,207 @@ button.btn-link.nv-act-btn--settings:hover {
 	border-color: var(--admin-primary);
 	color: var(--admin-primary-dark);
 }
+
+/* ============================================================
+   UNIFIED ADMIN HEADER LOGO, NAV TOGGLE & CLEAN FOOTER (2026-12-20)
+   ============================================================ */
+#header {
+	padding: 4px 16px;
+	min-height: 56px;
+}
+#header .logo {
+	display: flex;
+	align-items: center;
+}
+#header .nv-admin-brand {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	text-decoration: none !important;
+	color: #fff;
+	padding: 2px 4px;
+	border-radius: 8px;
+}
+#header .nv-admin-brand:hover,
+#header .nv-admin-brand:focus-visible {
+	background: rgba(255, 255, 255, .1);
+	color: #fff;
+}
+#header .nv-admin-brand__logo {
+	width: 40px;
+	height: 40px;
+	object-fit: contain;
+	background: #fff;
+	border-radius: 50%;
+	padding: 2px;
+	box-shadow: 0 2px 6px rgba(0, 0, 0, .18);
+	flex-shrink: 0;
+}
+#header .nv-admin-brand__text {
+	display: flex;
+	flex-direction: column;
+	line-height: 1.2;
+}
+#header .nv-admin-brand__text strong {
+	font-size: 14px;
+	font-weight: 700;
+	color: #fff;
+	letter-spacing: .2px;
+	white-space: nowrap;
+}
+#header .nv-admin-brand__text small {
+	font-size: 11px;
+	color: rgba(255, 255, 255, .86);
+	font-weight: 400;
+}
+@media (max-width: 550px) {
+	#header .nv-admin-brand__text {
+		display: none;
+	}
+	#header {
+		padding: 4px 10px;
+	}
+}
+
+/* Header right-side icon buttons: crisp vertical alignment without zoom/offset hacks */
+#header .menu {
+	display: flex;
+	align-items: center;
+	gap: 2px;
+}
+#header .menu > li {
+	float: none;
+	padding: 0;
+	line-height: 1;
+	border-radius: 6px;
+}
+#header .menu > li > a {
+	height: 44px;
+	min-width: 42px;
+	padding: 0 11px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 5px;
+	border-radius: 6px;
+	color: #fff;
+}
+#header .menu > li > a em.fix {
+	position: static;
+	font-size: 19px;
+	line-height: 1;
+}
+#header .menu > li > a em.logout {
+	zoom: 1;
+}
+#header .menu > li > a > img {
+	position: static;
+	border-radius: 50%;
+	border: 2px solid rgba(255, 255, 255, .7);
+	object-fit: cover;
+}
+
+/* Clean sidebar toggle button for mobile/tablet */
+.nv-nav-toggles {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+#left-menu-toggle {
+	display: none;
+}
+.nv-nav-toggle-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 34px;
+	min-height: 34px;
+	padding: 4px 8px;
+	border: 1px solid var(--admin-border);
+	border-radius: 6px;
+	background: #fff;
+	color: var(--admin-primary-dark);
+	cursor: pointer;
+}
+.nv-nav-toggle-btn:hover {
+	background: var(--admin-soft-strong);
+	border-color: var(--admin-primary);
+}
+@media (max-width: 768px) {
+	#left-menu-toggle {
+		display: inline-flex !important;
+	}
+	#container {
+		margin-left: 0;
+		width: 100% !important;
+	}
+	#footer {
+		margin-left: 0;
+		position: relative;
+	}
+}
+@media (min-width: 992px) {
+	.nv-nav-toggles {
+		display: none;
+	}
+}
+
+/* Clean left-menu active/subactive readability */
+#left-menu .nav > li.active > a,
+#left-menu .nav > li.active > a:hover {
+	background: linear-gradient(135deg, var(--admin-primary), var(--admin-accent));
+	color: #fff;
+}
+#left-menu .nav > li.active .dropdown-menu > li > a {
+	color: var(--admin-ink);
+}
+#left-menu .nav > li.active .dropdown-menu > li > a:hover {
+	color: var(--admin-primary-dark);
+}
+#bg-left-menu {
+	background: linear-gradient(180deg, #fbfff9, var(--admin-soft-strong)) !important;
+	border-right: 1px solid var(--admin-border);
+}
+
+/* Clean balanced footer after removing broken banner_nukeviet_88x15.jpg */
+#footer .footer-content {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	height: auto;
+	min-height: 44px;
+	padding: 8px 15px;
+	border-top: 2px solid var(--admin-primary);
+	background: #fff;
+}
+#footer div.copyright {
+	float: none;
+	margin: 0;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px 14px;
+	color: var(--admin-muted);
+	font-size: 12px;
+	line-height: 1.4;
+}
+#footer div.copyright strong {
+	color: var(--admin-ink);
+	font-weight: 600;
+}
+#footer .nv-footer-stats {
+	color: var(--admin-muted);
+	font-size: 11.5px;
+}
+
+/* Subtle polish on login/relogin page */
+#login-content {
+	border: 1px solid var(--admin-border);
+	border-radius: 10px;
+	box-shadow: 0 8px 24px rgba(23, 48, 26, .08);
+}
+#login-content .btn-primary {
+	min-height: 36px;
+	border-radius: 6px;
+	font-weight: 600;
+}

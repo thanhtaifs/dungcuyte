@@ -11,8 +11,8 @@
 		<title>{SITE_NAME} {NV_TITLEBAR_DEFIS} {PAGE_TITLE}</title>
 		<link rel="stylesheet" href="{NV_BASE_SITEURL}themes/dungcuytecantho/css/bootstrap.min.css">
 		<link rel="stylesheet" href="{NV_BASE_SITEURL}themes/dungcuytecantho/css/font-awesome.min.css">
-		<link rel="stylesheet" href="{NV_BASE_SITEURL}themes/{ADMIN_THEME}/css/main.css">
-		<link rel="stylesheet" href="{NV_BASE_SITEURL}themes/{ADMIN_THEME}/css/user-tone.css">
+		<link rel="stylesheet" href="{NV_BASE_SITEURL}themes/{ADMIN_THEME}/css/main.css?v=20261220-admin2">
+		<link rel="stylesheet" href="{NV_BASE_SITEURL}themes/{ADMIN_THEME}/css/user-tone.css?v=20261220-admin2">
 		<link rel="stylesheet" type="text/css" href="{NV_BASE_SITEURL}themes/{ADMIN_THEME}/css/login.css" />
 		<script type="text/javascript">
 			var jsi = new Array('{SITELANG}', '{NV_BASE_SITEURL}', '{CHECK_SC}', '{GFX_NUM}');
@@ -21,12 +21,6 @@
 		</script>
 		<script type="text/javascript" src="{NV_BASE_SITEURL}js/global.js"></script>
 		<script type="text/javascript" src="{NV_BASE_SITEURL}js/admin_login.js"></script>
-		<!--[if IE 6]>
-		<script type="text/javascript" src="{NV_BASE_SITEURL}js/fix-png-ie6.js"></script>
-		<script type="text/javascript">
-		DD_belatedPNG.fix('#');
-		</script>
-		<![endif]-->
 	</head>
 	<body>
 		<div id="wrapper">

@@ -4,9 +4,12 @@
 	<div id="left-menu-bg"></div>
 	<header id="header" class="row d-flex justify-content-between align-items-center">
 		<div class="logo">
-			<a title="{NV_SITE_NAME}" href="{NV_BASE_SITEURL}{NV_ADMINDIR}/index.php?{NV_LANG_VARIABLE}={NV_LANG_DATA}">
-				<img class="logo-md" alt="{NV_SITE_NAME}" src="{NV_BASE_SITEURL}themes/{NV_ADMIN_THEME}/images/logo_small.png" width="240" height="50"/>
-				<img class="logo-xs" alt="{NV_SITE_NAME}" src="{NV_BASE_SITEURL}themes/{NV_ADMIN_THEME}/images/logo-xs.png" width="50" height="50"/>
+			<a class="nv-admin-brand" title="{NV_SITE_NAME}" href="{NV_BASE_SITEURL}{NV_ADMINDIR}/index.php?{NV_LANG_VARIABLE}={NV_LANG_DATA}">
+				<img class="nv-admin-brand__logo" alt="{NV_SITE_NAME}" src="{NV_BASE_SITEURL}themes/{NV_ADMIN_THEME}/images/logo-xs.png" width="40" height="40"/>
+				<span class="nv-admin-brand__text">
+					<strong>{NV_SITE_NAME}</strong>
+					<small>Hệ thống quản trị</small>
+				</span>
 			</a>
 		</div>
 		<ul class="menu pull-right">
@@ -14,7 +17,7 @@
 			<li title="{NV_LANGDATA}">
 				<a href="javascript:void(0);" data-toggle="dropdown">
 					<span class="screen-lg">{NV_LANGDATA_CURRENT} <em class="fa fa-caret-down">&nbsp;</em></span>
-					<span class="screen-xs"><em class="fa fa-magic fa-2x fix logout">&nbsp;</em><span>
+					<span class="screen-xs"><em class="fa fa-magic fa-lg fix" aria-hidden="true"></em></span>
 				</a>
 				<ul class="dropdown-menu" role="menu">
 					<!-- BEGIN: option -->
@@ -50,25 +53,14 @@
 	<div class="row">
 		<div class="navbar navbar-expand-lg navbar-light bg-light w-100" role="navigation">
 			<div class="container-fluid">
-			    <!-- Nút toggle menu -->
-                <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#menu-horizontal" aria-controls="menu-horizontal" aria-expanded="false" aria-label="Toggle navigation">
-                  <span class="navbar-toggler-icon"></span>
-                </button>
-                
-				<!-- <div class="navbar-header">
-					<button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#menu-horizontal">
-						<span class="sr-only">&nbsp;</span>
-						<span class="icon-bar">&nbsp;</span>
-						<span class="icon-bar">&nbsp;</span>
-						<span class="icon-bar">&nbsp;</span>
-					</button>
-					<button id="left-menu-toggle" type="button" class="navbar-toggle" data-target="#left-menu">
-						<span class="sr-only">&nbsp;</span>
-						<span class="icon-bar">&nbsp;</span>
-						<span class="icon-bar">&nbsp;</span>
-						<span class="icon-bar">&nbsp;</span>
-					</button>
-				</div> -->
+			    <div class="nv-nav-toggles">
+			        <button id="left-menu-toggle" type="button" class="nv-nav-toggle-btn" data-target="#left-menu" aria-label="Mở/đóng menu trái" title="Menu chức năng">
+			            <em class="fa fa-bars" aria-hidden="true"></em>
+			        </button>
+			        <button class="navbar-toggler nv-nav-toggle-btn" type="button" data-toggle="collapse" data-target="#menu-horizontal" aria-controls="menu-horizontal" aria-expanded="false" aria-label="Mở/đóng menu ngang">
+			            <span class="navbar-toggler-icon"></span>
+			        </button>
+			    </div>
 				<nav  class="collapse navbar-collapse d-flex align-items-center w-100" id="menu-horizontal">
 					<ul class="navbar-nav mr-auto">
 						<li class="nav-item-home">
@@ -170,14 +162,9 @@
 		<div class="footer-content">
 			<div class="copyright">
 				<!-- BEGIN: memory_time_usage -->
-				[MEMORY_TIME_USAGE]
-				<br/>
+				<span class="nv-footer-stats">[MEMORY_TIME_USAGE]</span>
 				<!-- END: memory_time_usage -->
 				<strong>{NV_COPYRIGHT}</strong>
-			</div>
-			<div class="imgstat">
-				<a title="NUKEVIET CMS" href="http://nukeviet.vn" target="_blank"><img alt="NUKEVIET CMS" src="{NV_BASE_SITEURL}images/banner_nukeviet_88x15.jpg" width="88" height="15" /></a>
-				<br/>
 			</div>
 		</div>
 	</footer>

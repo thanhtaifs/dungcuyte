@@ -11,7 +11,8 @@
 		<title>{SITE_NAME} {NV_TITLEBAR_DEFIS} {PAGE_TITLE}</title>
 		<link rel="stylesheet" href="{NV_BASE_SITEURL}themes/dungcuytecantho/css/bootstrap.min.css">
 		<link rel="stylesheet" href="{NV_BASE_SITEURL}themes/dungcuytecantho/css/font-awesome.min.css">
-		<link rel="stylesheet" href="{NV_BASE_SITEURL}themes/{ADMIN_THEME}/css/main.css">
+		<link rel="stylesheet" href="{NV_BASE_SITEURL}themes/{ADMIN_THEME}/css/main.css?v=20261220-admin2">
+		<link rel="stylesheet" href="{NV_BASE_SITEURL}themes/{ADMIN_THEME}/css/user-tone.css?v=20261220-admin2">
 		<link rel="stylesheet" type="text/css" href="{NV_BASE_SITEURL}themes/{ADMIN_THEME}/css/login.css" />
 		<script type="text/javascript" src="{NV_BASE_SITEURL}js/language/{SITELANG}.js"></script>
 		<script type="text/javascript">
@@ -30,12 +31,6 @@
 				return false;
 			}
 		</script>
-		<!--[if IE 6]>
-		<script type="text/javascript" src="{NV_BASE_SITEURL}js/fix-png-ie6.js"></script>
-		<script type="text/javascript">
-		DD_belatedPNG.fix('.submitform, img');
-		</script>
-		<![endif]-->
 	</head>
 	<body>
 		<div id="wrapper">
