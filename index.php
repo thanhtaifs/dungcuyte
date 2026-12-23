@@ -31,6 +31,43 @@
 //@include base64_decode('YXNzZXRzL2hlYWRlci5qcGc=');
 
 
+// Consolidate homepage SEO & user tracking signals onto canonical /
+// Preserves marketing/analytics query params (UTM, click IDs) while skipping CMS/AJAX/POST routes.
+if (
+    PHP_SAPI !== 'cli'
+    && in_array($_SERVER['REQUEST_METHOD'] ?? 'GET', array('GET', 'HEAD'), true)
+    && empty($_SERVER['HTTP_X_REQUESTED_WITH'])
+) {
+    $home_raw_uri = (string) ($_SERVER['REQUEST_URI'] ?? '');
+    $home_req_path = parse_url($home_raw_uri, PHP_URL_PATH);
+    $home_script_base = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/index.php')), '/.');
+    $home_index_path = $home_script_base . '/index.php';
+    if (is_string($home_req_path) && (strcasecmp($home_req_path, $home_index_path) === 0 || strcasecmp(rtrim($home_req_path, '/'), $home_index_path) === 0)) {
+        // Do not redirect PATH_INFO routes like /index.php/module/alias
+        if (strcasecmp(rtrim($home_req_path, '/'), $home_index_path) === 0) {
+            $home_qs = $_GET;
+            $home_cms_keys = array('nv', 'op', 'second', 'scaptcha', 'geo_route_check', 'drag_block');
+            $home_is_cms_route = false;
+            foreach (array_keys($home_qs) as $home_qk) {
+                $home_qk_str = strtolower((string) $home_qk);
+                if (in_array($home_qk_str, $home_cms_keys, true) || preg_match('/^nv[a-z]*themever$/i', $home_qk_str)) {
+                    $home_is_cms_route = true;
+                    break;
+                }
+            }
+            if (!$home_is_cms_route && (!isset($home_qs['language']) || $home_qs['language'] === 'vi')) {
+                unset($home_qs['language']);
+                $home_target = ($home_script_base === '' ? '/' : $home_script_base . '/');
+                if (!empty($home_qs)) {
+                    $home_target .= '?' . http_build_query($home_qs, '', '&', PHP_QUERY_RFC3986);
+                }
+                header('Location: ' . $home_target, true, 301);
+                exit;
+            }
+        }
+    }
+}
+
 // Some hosts send every friendly URL to index.php before custom rewrite rules.
 // Resolve GEO pages before the CMS treats their first segment as a module.
 if (!defined('DUNGCUYTE_GEO_PAGE')) {
