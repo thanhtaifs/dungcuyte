@@ -393,7 +393,7 @@ function nv_html_meta_tags()
 
 	if( $home )
 	{
-		$canonicalUrl = nv_url_rewrite( NV_BASE_SITEURL . 'index.php?' . NV_LANG_VARIABLE . '=' . NV_LANG_DATA . '&' . NV_NAME_VARIABLE . '=' . $global_config['site_home_module'], true );
+		$canonicalUrl = rtrim( $global_config['site_url'], '/' ) . '/';
 	}
 	elseif( empty( $canonicalUrl ) )
 	{

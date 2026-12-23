@@ -102,7 +102,7 @@ if( ! nv_function_exists( 'nv_menu_bootstrap' ) )
 				$raw_menu_link = trim( nv_unhtmlspecialchars( $row['link'] ) );
 				if( $raw_menu_link === '' || $raw_menu_link === '#' || stripos( $raw_menu_link, 'javascript:' ) === 0 )
 				{
-					$resolved_menu_link = NV_BASE_SITEURL . 'index.php?' . NV_LANG_VARIABLE . '=' . NV_LANG_DATA;
+					$resolved_menu_link = NV_BASE_SITEURL;
 				}
 				elseif( $raw_menu_link === 'dia-diem-cua-hang-Huynh-Gia' )
 				{
@@ -133,7 +133,7 @@ if( ! nv_function_exists( 'nv_menu_bootstrap' ) )
 		$xtpl->assign( 'LANG', $lang_global );
 		$xtpl->assign( 'NV_BASE_SITEURL', NV_BASE_SITEURL );
 		$xtpl->assign( 'BLOCK_THEME', $block_theme );
-		$xtpl->assign( 'THEME_SITE_HREF', NV_BASE_SITEURL . 'index.php?' . NV_LANG_VARIABLE . '=' . NV_LANG_DATA );
+		$xtpl->assign( 'THEME_SITE_HREF', NV_BASE_SITEURL );
 		$xtpl->assign( 'SITE_NAME', $global_config['site_name'] );
 		$xtpl->assign( 'SITE_DESCRIPTION', $global_config['site_description'] );
 		$xtpl->assign( 'LOGO_SRC', NV_BASE_SITEURL . $global_config['site_logo'] );

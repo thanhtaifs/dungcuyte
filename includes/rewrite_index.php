@@ -56,7 +56,8 @@ if( $global_config['rewrite_optional'] )
 	$rewrite["#\"(" . NV_BASE_SITEURL . ")index.php\?" . NV_LANG_VARIABLE . "=([a-z-]+)\&[amp;]*" . NV_NAME_VARIABLE . "=([a-zA-Z0-9-/]+)\"#"] = "\"\\1index.php/\\3" . $global_config['rewrite_endurl'] . "\"";
 
 	// Rewrite site url
-	$rewrite["#\"(" . NV_BASE_SITEURL . ")index.php\?" . NV_LANG_VARIABLE . "=([a-z-]+)\"#"] = "\"\\1\"";
+	$rewrite["#\"(" . NV_BASE_SITEURL . ")index\.php\?" . NV_LANG_VARIABLE . "=([a-z-]+)\"#"] = "\"\\1\"";
+	$rewrite["#href=\"(" . NV_BASE_SITEURL . ")index\.php\"#i"] = "href=\"\\1\"";
 }
 // Rewrite with lang variable
 else
