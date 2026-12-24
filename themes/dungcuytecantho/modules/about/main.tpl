@@ -85,8 +85,7 @@
 					<li>
 						<strong>Huỳnh Gia 2</strong><br>
 						☎ 0907 694 868 – 0899 070 456 (TVBH)<br>
-						📍 369B Nguyễn Văn Cừ, Phường Tân An, TP. Cần Thơ<br>
-						<em>(BV Đại Học Y Dược xuống 5 căn nhà hướng về BVPS Phương Châu)</em>
+						📍 447 Nguyễn Văn Cừ nối dài, Phường Tân An, TP. Cần Thơ<br>
 					</li>
 				</ul>
 			</div>

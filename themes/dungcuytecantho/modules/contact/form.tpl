@@ -91,7 +91,7 @@
                         <div class="contact-info-icon"><i class="fa fa-map-marker"></i></div>
                         <div class="contact-info-copy">
                             <span>Địa chỉ</span>
-                            <strong>369B Nguyễn Văn Cừ nối dài, P. Tân An, TP. Cần Thơ</strong>
+                            <strong>447 Nguyễn Văn Cừ nối dài, P. Tân An, TP. Cần Thơ</strong>
                         </div>
                     </div>
                     <div class="contact-info-row">
@@ -120,10 +120,10 @@
 
             <div class="contact-map-card">
                 <div class="contact-map-frame">
-                    <iframe src="https://www.google.com/maps?q=369B%20Nguy%E1%BB%85n%20V%C4%83n%20C%E1%BB%AB%20n%E1%BB%91i%20d%C3%A0i%2C%20T%C3%A2n%20An%2C%20C%E1%BA%A7n%20Th%C6%A1&z=16&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Bản đồ chi nhánh Huỳnh Gia 2"></iframe>
+                    <iframe src="https://www.google.com/maps?q=447%20Nguy%E1%BB%85n%20V%C4%83n%20C%E1%BB%AB%20n%E1%BB%91i%20d%C3%A0i%2C%20T%C3%A2n%20An%2C%20C%E1%BA%A7n%20Th%C6%A1&z=16&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Bản đồ chi nhánh Huỳnh Gia 2"></iframe>
                 </div>
                 <div class="contact-map-footer">
-                    <span><i class="fa fa-map-pin"></i> 369B Nguyễn Văn Cừ nối dài, P. Tân An, TP Cần Thơ</span>
+                    <span><i class="fa fa-map-pin"></i> 447 Nguyễn Văn Cừ nối dài, P. Tân An, TP Cần Thơ</span>
                     <a href="https://maps.app.goo.gl/u7kfQd8XQ6CZnLBr9" target="_blank" rel="noopener noreferrer">Xem bản đồ</a>
                 </div>
             </div>
